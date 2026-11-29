@@ -69,7 +69,7 @@
     <div class="facts">
       <div class="fact"><b>seit 2009</b><span>im täglichen Einsatz in Teams</span></div>
       <div class="fact"><b>seit 2022</b><span>Steuerung des verteilten F&amp;E-Teams der OOO „Rostower Elektronikwerk“</span></div>
-      <div class="fact"><b>5 Module</b><span>Erfassung, Kalender, BPM, Karriere, Formalitäten</span></div>
+      <div class="fact"><b>6 Module</b><span>Erfassung, Kalender, BPM, Karriere, Formalitäten, C-Report</span></div>
       <div class="fact"><b>SaaS / eigener Server</b><span>Cloud oder internes Netz des Unternehmens</span></div>
     </div>
   </div>
@@ -322,6 +322,7 @@
       <button class="mod-tab" data-target="m-bpm" role="tab" aria-selected="false"><img src="../assets/img/ic-bpm.png" alt=""><b>BPM</b><span>Prozesseditor</span></button>
       <button class="mod-tab" data-target="m-career" role="tab" aria-selected="false"><img src="../assets/img/ic-career.png" alt=""><b>Karriere</b><span>Erfahrung und Wachstum</span></button>
       <button class="mod-tab" data-target="m-formal" role="tab" aria-selected="false"><img src="../assets/img/ic-doc.png" alt=""><b>Formalitäten</b><span>Dokumente aus Vorlagen</span></button>
+      <button class="mod-tab" data-target="m-creport" role="tab" aria-selected="false"><img src="../assets/img/ic-cr.png" alt=""><b>C-Report</b><span>Arbeitsfortschritt für Kunden</span></button>
     </div>
 
     <div class="mod-panel active" id="m-uchet">
@@ -339,16 +340,12 @@
           <li>Zeit- und Kostenaufwand nach Projekten, Arbeitsarten und Mitarbeitern.</li>
           <li>Berichte der Mitarbeiter und Abschlussberichte für einen Zeitraum.</li>
         </ul>
-        <h4>Kundenportal (C-Report)</h4>
-        <ul class="check">
-          <li>Arbeitsjournal, Berichte sowie Plan- und Ist-Stunden je Projekt.</li>
-          <li>Zwischenergebnisse, Materialien und Anleitungen.</li>
-        </ul>
+        <p class="muted">Kunden sehen den Arbeitsfortschritt über das Modul C-Report.</p>
       </div>
       <figure>
         <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
-          <img src="../assets/img/creport-journal.jpg" alt="Arbeitsjournal und Statistik nach Arbeitsarten und Ausführenden" loading="lazy"></div>
-        <figcaption>Arbeitsjournal: Berichte, Plan-/Ist-Stunden, Statistik nach Arbeitsarten und Ausführenden</figcaption>
+          <img src="../assets/img/uchet-cabinet.jpg" alt="Mitarbeiterportal: Aufgaben, Aufgabenbeschreibung und Berichts-Feed" loading="lazy"></div>
+        <figcaption>Mitarbeiterportal: Aufgaben, Aufgabentext und Berichts-Feed des Teams</figcaption>
       </figure>
     </div>
 
@@ -434,37 +431,63 @@
         <h4>So sieht es in einem echten Projekt aus: vom Kostenvoranschlag bis zur Bezahlung</h4>
         <ol class="chain-steps">
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-1-process.png" alt="Hauptprozess des Projekts für den Kostenvoranschlag: technische Voruntersuchung, Demo, Design, Front-End- und Back-End-Entwicklung, Dokumentation — in Bahnen der Ausführenden" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-1-process-en.png" alt="Hauptprozess des Projekts für den Kostenvoranschlag: technische Voruntersuchung, Demo, Design, Front-End- und Back-End-Entwicklung, Dokumentation — in Bahnen der Ausführenden" loading="lazy"></div>
             <span class="step-n">1</span>
             <b>Prozess für den Voranschlag</b>
             <span>Für das Projekt wird ein Hauptprozess angelegt: Arbeitsphasen und Rollen der Ausführenden.</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-2-decompose.png" alt="Zerlegung der Phasen in Arbeitsaufgaben in den Bahnen „Leitung“ und „Ausführender“" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-2-decompose-en.png" alt="Zerlegung der Phasen in Arbeitsaufgaben in den Bahnen „Leitung“ und „Ausführender“" loading="lazy"></div>
             <span class="step-n">2</span>
             <b>Zerlegung</b>
             <span>Die Phasen werden in Arbeitsaufgaben zerlegt, jede mit Plan-Stunden.</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-3-estimate.png" alt="Kostenvoranschlag: Liste der Teilaufgaben und Aufwand je Abschnitt, gesamt 462 Stunden / 15 Wochen" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-3-estimate-en.png" alt="Kostenvoranschlag: Liste der Teilaufgaben und Aufwand je Abschnitt, gesamt 462 Stunden / 15 Wochen" loading="lazy"></div>
             <span class="step-n">3</span>
             <b>Kostenvoranschlag</b>
             <span>Formalitäten erstellt den Kostenvoranschlag für den gesamten Prozess: 462 h / 15 Wochen.</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-4-reports.png" alt="Auswertung der Tagesberichte: Zeit, Stundensatz, Beträge je Aufgabe und Auszahlungssumme" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-4-reports-en.png" alt="Auswertung der Tagesberichte: Zeit, Stundensatz, Beträge je Aufgabe und Auszahlungssumme" loading="lazy"></div>
             <span class="step-n">4</span>
             <b>Tagesberichte</b>
             <span>Die Arbeit wird von Tagesberichten begleitet; für den Zeitraum entsteht ein Bericht: Stunden × Stundensatz.</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-5-cash-order.png" alt="Auszahlungsbeleg (russisches Formular KO-2), erstellt mit dem Modul Formalitäten" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-5-cash-order-en.png" alt="Auszahlungsbeleg (russisches Formular KO-2), erstellt mit dem Modul Formalitäten" loading="lazy"></div>
             <span class="step-n">5</span>
             <b>Auszahlungsbeleg</b>
             <span>Der Ausführende wird per Auszahlungsbeleg bezahlt, den Formalitäten erstellt.</span>
           </li>
         </ol>
-        <p class="chain-note">Zum Vergrößern auf ein Bild klicken. Materialien aus dem Projekt „Radiomost VM-01“ (2025, Dokumente auf Russisch), dessen Vertrag nie unterzeichnet wurde; personenbezogene Daten und Korrespondenz mit dem Kunden sind ausgeblendet.</p>
+        <p class="chain-note">Zum Vergrößern auf ein Bild klicken. Materialien aus dem Projekt „Radiomost VM-01“ (2025), dessen Vertrag nie unterzeichnet wurde; personenbezogene Daten und Korrespondenz mit dem Kunden sind ausgeblendet.</p>
+      </div>
+    </div>
+
+    <div class="mod-panel" id="m-creport">
+      <div>
+        <h3>TeamTime C-Report</h3>
+        <p>Arbeitsfortschritt für den Kunden — für eine einzelne Anfrage oder das ganze Projekt, dort, wo es für den Kunden bequem ist.</p>
+        <ul class="check">
+          <li><b>API für das Kundenportal.</b> Fortschrittsdaten werden in ein externes System eingebettet, zum Beispiel in ein Ticketsystem (Support Tickets).</li>
+          <li>Zu einer Anfrage: Aufgaben, Berichte der Ausführenden sowie Plan- und Ist-Stunden.</li>
+          <li>Zum Projekt: Arbeitsjournal und Statistik nach Arbeitsarten und Ausführenden.</li>
+          <li>Pflichtenhefte und Zwischenergebnisse — zur Abstimmung.</li>
+          <li>Vertrauen ohne zusätzlichen Schriftverkehr: Der Kunde sieht die Arbeit so, wie die Leitung sie sieht.</li>
+        </ul>
+      </div>
+      <div>
+        <figure>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+            <img src="../assets/img/creport-journal.jpg" alt="Arbeitsjournal und Statistik nach Arbeitsarten und Ausführenden" loading="lazy"></div>
+          <figcaption>Arbeitsjournal: Berichte, Plan-/Ist-Stunden, Statistik nach Arbeitsarten und Ausführenden</figcaption>
+        </figure>
+        <figure style="margin-top:20px;max-width:420px">
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+            <img src="../assets/img/creport-task.jpg" alt="Aufgabe im Format Gegeben / Gefordert / Anleitung" loading="lazy"></div>
+          <figcaption>Aufgabe: Gegeben / Gefordert / Anleitung</figcaption>
+        </figure>
       </div>
     </div>
   </div>

@@ -69,7 +69,7 @@
     <div class="facts">
       <div class="fact"><b>自 2009 年</b><span>用于团队的日常工作</span></div>
       <div class="fact"><b>自 2022 年</b><span>管理罗斯托夫电子厂的远程研发团队</span></div>
-      <div class="fact"><b>5 个模块</b><span>记账、日历、BPM、职业发展、文书</span></div>
+      <div class="fact"><b>6 个模块</b><span>记账、日历、BPM、职业发展、文书、C-Report</span></div>
       <div class="fact"><b>SaaS / 自有服务器</b><span>云端或企业内网</span></div>
     </div>
   </div>
@@ -322,6 +322,7 @@
       <button class="mod-tab" data-target="m-bpm" role="tab" aria-selected="false"><img src="../assets/img/ic-bpm.png" alt=""><b>BPM</b><span>流程编辑器</span></button>
       <button class="mod-tab" data-target="m-career" role="tab" aria-selected="false"><img src="../assets/img/ic-career.png" alt=""><b>职业发展</b><span>经验与成长</span></button>
       <button class="mod-tab" data-target="m-formal" role="tab" aria-selected="false"><img src="../assets/img/ic-doc.png" alt=""><b>文书</b><span>按模板生成文件</span></button>
+      <button class="mod-tab" data-target="m-creport" role="tab" aria-selected="false"><img src="../assets/img/ic-cr.png" alt=""><b>C-Report</b><span>面向客户的工作进度</span></button>
     </div>
 
     <div class="mod-panel active" id="m-uchet">
@@ -339,16 +340,12 @@
           <li>按项目、工作类型和员工统计的时间与费用支出。</li>
           <li>员工报告和阶段汇总报表。</li>
         </ul>
-        <h4>客户门户（C-Report）</h4>
-        <ul class="check">
-          <li>项目的工作日志、报告和计划 / 实际工时。</li>
-          <li>阶段成果、资料和说明。</li>
-        </ul>
+        <p class="muted">客户通过 C-Report 模块查看工作进度。</p>
       </div>
       <figure>
         <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
-          <img src="../assets/img/creport-journal.jpg" alt="工作日志及按工作类型和执行者的统计" loading="lazy"></div>
-        <figcaption>工作日志：报告、计划 / 实际工时、按工作类型和执行者的统计</figcaption>
+          <img src="../assets/img/uchet-cabinet.jpg" alt="员工门户：任务、任务说明和报告动态" loading="lazy"></div>
+        <figcaption>员工门户：任务、任务文本和团队报告动态</figcaption>
       </figure>
     </div>
 
@@ -434,37 +431,63 @@
         <h4>真实项目中的样子：从预算到付款</h4>
         <ol class="chain-steps">
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-1-process.png" alt="项目预算的主流程：技术调研、演示、设计、前端与后端开发、文档 —— 按执行者泳道排列" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-1-process-en.png" alt="项目预算的主流程：技术调研、演示、设计、前端与后端开发、文档 —— 按执行者泳道排列" loading="lazy"></div>
             <span class="step-n">1</span>
             <b>预算流程</b>
             <span>为项目创建主流程：工作阶段和执行者角色。</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-2-decompose.png" alt="在“负责人”和“执行者”泳道中把阶段分解为工作子任务" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-2-decompose-en.png" alt="在“负责人”和“执行者”泳道中把阶段分解为工作子任务" loading="lazy"></div>
             <span class="step-n">2</span>
             <b>分解</b>
             <span>各阶段被分解为工作任务，每项都有计划工时。</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-3-estimate.png" alt="预算：子任务清单及各部分工作量，合计 462 小时 / 15 周" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-3-estimate-en.png" alt="预算：子任务清单及各部分工作量，合计 462 小时 / 15 周" loading="lazy"></div>
             <span class="step-n">3</span>
             <b>预算</b>
             <span>文书模块为整个流程生成预算：462 小时 / 15 周。</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-4-reports.png" alt="每日报告汇总：时间、小时费率、各任务金额及应付总额" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-4-reports-en.png" alt="每日报告汇总：时间、小时费率、各任务金额及应付总额" loading="lazy"></div>
             <span class="step-n">4</span>
             <b>每日报告</b>
             <span>工作伴随每日报告；按周期形成报表：工时 × 小时费率。</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-5-cash-order.png" alt="由文书模块生成的现金支出单（俄罗斯 KO-2 表格）" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-5-cash-order-en.png" alt="由文书模块生成的现金支出单（俄罗斯 KO-2 表格）" loading="lazy"></div>
             <span class="step-n">5</span>
             <b>现金支出单</b>
             <span>执行者凭文书模块生成的现金支出单领取报酬。</span>
           </li>
         </ol>
-        <p class="chain-note">点击图片可放大。材料来自“Radiomost VM-01”项目（2025 年，文件为俄文），该项目合同最终未签署；个人数据及与客户的往来内容已隐去。</p>
+        <p class="chain-note">点击图片可放大。材料来自“Radiomost VM-01”项目（2025 年），该项目合同最终未签署；个人数据及与客户的往来内容已隐去。</p>
+      </div>
+    </div>
+
+    <div class="mod-panel" id="m-creport">
+      <div>
+        <h3>TeamTime C-Report</h3>
+        <p>向客户展示工作进度 —— 可以是单个工单，也可以是整个项目，在客户方便的地方查看。</p>
+        <ul class="check">
+          <li><b>客户门户 API。</b>进度数据可嵌入外部系统，例如工单系统（Support Tickets）。</li>
+          <li>按工单：任务、执行者的报告以及计划 / 实际工时。</li>
+          <li>按项目：工作日志以及按工作类型和执行者的统计。</li>
+          <li>技术任务书和阶段成果 —— 提交审核确认。</li>
+          <li>无需额外沟通就能建立信任：客户看到的工作和负责人看到的一样。</li>
+        </ul>
+      </div>
+      <div>
+        <figure>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+            <img src="../assets/img/creport-journal.jpg" alt="工作日志及按工作类型和执行者的统计" loading="lazy"></div>
+          <figcaption>工作日志：报告、计划 / 实际工时、按工作类型和执行者的统计</figcaption>
+        </figure>
+        <figure style="margin-top:20px;max-width:420px">
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+            <img src="../assets/img/creport-task.jpg" alt="“已知 / 要求 / 说明”格式的任务" loading="lazy"></div>
+          <figcaption>任务：已知 / 要求 / 说明</figcaption>
+        </figure>
       </div>
     </div>
   </div>

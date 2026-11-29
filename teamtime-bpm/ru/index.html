@@ -69,7 +69,7 @@
     <div class="facts">
       <div class="fact"><b>с 2009</b><span>в ежедневной работе команд</span></div>
       <div class="fact"><b>с 2022</b><span>управление дистанционной RnD-командой ООО «Ростовский завод электроники»</span></div>
-      <div class="fact"><b>5 модулей</b><span>Учёт, Календарь, BPM, Карьера, Формальности</span></div>
+      <div class="fact"><b>6 модулей</b><span>Учёт, Календарь, BPM, Карьера, Формальности, C-Report</span></div>
       <div class="fact"><b>SaaS / свой сервер</b><span>облако или внутренний контур предприятия</span></div>
     </div>
   </div>
@@ -322,6 +322,7 @@
       <button class="mod-tab" data-target="m-bpm" role="tab" aria-selected="false"><img src="../assets/img/ic-bpm.png" alt=""><b>BPM</b><span>редактор процессов</span></button>
       <button class="mod-tab" data-target="m-career" role="tab" aria-selected="false"><img src="../assets/img/ic-career.png" alt=""><b>Карьера</b><span>опыт и рост</span></button>
       <button class="mod-tab" data-target="m-formal" role="tab" aria-selected="false"><img src="../assets/img/ic-doc.png" alt=""><b>Формальности</b><span>документы по шаблонам</span></button>
+      <button class="mod-tab" data-target="m-creport" role="tab" aria-selected="false"><img src="../assets/img/ic-cr.png" alt=""><b>C-Report</b><span>ход работ для заказчика</span></button>
     </div>
 
     <div class="mod-panel active" id="m-uchet">
@@ -339,16 +340,12 @@
           <li>Временные и финансовые затраты по проектам, видам работ, сотрудникам.</li>
           <li>Рапорты сотрудников и итоговые отчёты за период.</li>
         </ul>
-        <h4>Кабинет заказчика (C-Report)</h4>
-        <ul class="check">
-          <li>Журнал работ, рапорты и план / факт часов по проекту.</li>
-          <li>Промежуточные результаты, материалы и инструкции.</li>
-        </ul>
+        <p class="muted">Заказчик видит ход работ через модуль C-Report.</p>
       </div>
       <figure>
         <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
-          <img src="../assets/img/creport-journal.jpg" alt="Журнал работ и статистика по видам работ и исполнителям" loading="lazy"></div>
-        <figcaption>Журнал работ: рапорты, план / факт часов, статистика по видам работ и исполнителям</figcaption>
+          <img src="../assets/img/uchet-cabinet.jpg" alt="Личный кабинет сотрудника: задания, техническое задание и лента рапортов" loading="lazy"></div>
+        <figcaption>Личный кабинет сотрудника: задания, текст задания и лента рапортов команды</figcaption>
       </figure>
     </div>
 
@@ -465,6 +462,32 @@
           </li>
         </ol>
         <p class="chain-note">Нажмите на изображение, чтобы увеличить. Материалы проекта «Радиомост ВМ-01» (2025), договор по которому так и не был подписан; персональные данные и переписка с заказчиком скрыты.</p>
+      </div>
+    </div>
+
+    <div class="mod-panel" id="m-creport">
+      <div>
+        <h3>TeamTime C-Report</h3>
+        <p>Ход работ — заказчику: по отдельной заявке или по проекту в целом, там, где заказчику удобно.</p>
+        <ul class="check">
+          <li><b>API для личного кабинета заказчика.</b> Данные о ходе работ встраиваются во внешнюю систему, например в систему заявок (Support Tickets).</li>
+          <li>По заявке видны задания, рапорты исполнителей и план / факт часов.</li>
+          <li>По проекту — журнал работ и статистика по видам работ и исполнителям.</li>
+          <li>Технические задания и промежуточные результаты — на согласование.</li>
+          <li>Доверие без лишней переписки: заказчик видит работу так же, как её видит руководитель.</li>
+        </ul>
+      </div>
+      <div>
+        <figure>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+            <img src="../assets/img/creport-journal.jpg" alt="Журнал работ и статистика по видам работ и исполнителям" loading="lazy"></div>
+          <figcaption>Журнал работ: рапорты, план / факт часов, статистика по видам работ и исполнителям</figcaption>
+        </figure>
+        <figure style="margin-top:20px;max-width:420px">
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+            <img src="../assets/img/creport-task.jpg" alt="Задание в формате Дано / Требуется / Инструкции" loading="lazy"></div>
+          <figcaption>Задание: Дано / Требуется / Инструкции</figcaption>
+        </figure>
       </div>
     </div>
   </div>

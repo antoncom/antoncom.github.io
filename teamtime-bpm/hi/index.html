@@ -69,7 +69,7 @@
     <div class="facts">
       <div class="fact"><b>2009 से</b><span>टीमों के दैनिक काम में</span></div>
       <div class="fact"><b>2022 से</b><span>OOO “रोस्तोव इलेक्ट्रॉनिक्स प्लांट” की दूरस्थ R&amp;D टीम का प्रबंधन</span></div>
-      <div class="fact"><b>5 मॉड्यूल</b><span>लेखा, कैलेंडर, BPM, करियर, औपचारिकताएँ</span></div>
+      <div class="fact"><b>6 मॉड्यूल</b><span>लेखा, कैलेंडर, BPM, करियर, औपचारिकताएँ, C-Report</span></div>
       <div class="fact"><b>SaaS / अपना सर्वर</b><span>क्लाउड या उद्यम का आंतरिक नेटवर्क</span></div>
     </div>
   </div>
@@ -322,6 +322,7 @@
       <button class="mod-tab" data-target="m-bpm" role="tab" aria-selected="false"><img src="../assets/img/ic-bpm.png" alt=""><b>BPM</b><span>प्रक्रिया संपादक</span></button>
       <button class="mod-tab" data-target="m-career" role="tab" aria-selected="false"><img src="../assets/img/ic-career.png" alt=""><b>करियर</b><span>अनुभव और विकास</span></button>
       <button class="mod-tab" data-target="m-formal" role="tab" aria-selected="false"><img src="../assets/img/ic-doc.png" alt=""><b>औपचारिकताएँ</b><span>टेम्पलेट से दस्तावेज़</span></button>
+      <button class="mod-tab" data-target="m-creport" role="tab" aria-selected="false"><img src="../assets/img/ic-cr.png" alt=""><b>C-Report</b><span>ग्राहक के लिए काम की प्रगति</span></button>
     </div>
 
     <div class="mod-panel active" id="m-uchet">
@@ -339,16 +340,12 @@
           <li>परियोजनाओं, काम के प्रकारों और कर्मचारियों के अनुसार समय और वित्तीय लागत।</li>
           <li>कर्मचारियों की रिपोर्ट और अवधि की सारांश रिपोर्ट।</li>
         </ul>
-        <h4>ग्राहक पोर्टल (C-Report)</h4>
-        <ul class="check">
-          <li>परियोजना का कार्य-लॉग, रिपोर्ट और नियोजित / वास्तविक घंटे।</li>
-          <li>मध्यवर्ती परिणाम, सामग्री और निर्देश।</li>
-        </ul>
+        <p class="muted">ग्राहक C-Report मॉड्यूल से काम की प्रगति देखता है।</p>
       </div>
       <figure>
         <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
-          <img src="../assets/img/creport-journal.jpg" alt="कार्य-लॉग और काम के प्रकार तथा निष्पादक के अनुसार आँकड़े" loading="lazy"></div>
-        <figcaption>कार्य-लॉग: रिपोर्ट, नियोजित / वास्तविक घंटे, काम के प्रकार और निष्पादक के अनुसार आँकड़े</figcaption>
+          <img src="../assets/img/uchet-cabinet.jpg" alt="कर्मचारी पोर्टल: कार्य, कार्य-विवरण और रिपोर्ट फ़ीड" loading="lazy"></div>
+        <figcaption>कर्मचारी पोर्टल: कार्य, कार्य का पाठ और टीम की रिपोर्ट फ़ीड</figcaption>
       </figure>
     </div>
 
@@ -434,37 +431,63 @@
         <h4>असली परियोजना पर यह कैसा दिखता है: अनुमान से भुगतान तक</h4>
         <ol class="chain-steps">
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-1-process.png" alt="अनुमान के लिए परियोजना की मुख्य प्रक्रिया: तकनीकी जाँच, डेमो, डिज़ाइन, Front-End और Back-End विकास, दस्तावेज़ीकरण — निष्पादकों की लेन में" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-1-process-en.png" alt="अनुमान के लिए परियोजना की मुख्य प्रक्रिया: तकनीकी जाँच, डेमो, डिज़ाइन, Front-End और Back-End विकास, दस्तावेज़ीकरण — निष्पादकों की लेन में" loading="lazy"></div>
             <span class="step-n">1</span>
             <b>अनुमान की प्रक्रिया</b>
             <span>परियोजना के लिए मुख्य प्रक्रिया बनाई जाती है: काम के चरण और निष्पादकों की भूमिकाएँ।</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-2-decompose.png" alt="“प्रबंधक” और “निष्पादक” लेन में चरणों का उप-कार्यों में विभाजन" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-2-decompose-en.png" alt="“प्रबंधक” और “निष्पादक” लेन में चरणों का उप-कार्यों में विभाजन" loading="lazy"></div>
             <span class="step-n">2</span>
             <b>विभाजन</b>
             <span>चरणों को कार्य-योग्य कामों में बाँटा जाता है, हर एक के नियोजित घंटों के साथ।</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-3-estimate.png" alt="अनुमान: उप-कार्यों की सूची और खंडवार श्रम, कुल 462 घंटे / 15 सप्ताह" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-3-estimate-en.png" alt="अनुमान: उप-कार्यों की सूची और खंडवार श्रम, कुल 462 घंटे / 15 सप्ताह" loading="lazy"></div>
             <span class="step-n">3</span>
             <b>अनुमान</b>
             <span>औपचारिकताएँ पूरी प्रक्रिया का अनुमान बनाती हैं: 462 घं / 15 सप्ताह।</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-4-reports.png" alt="दैनिक रिपोर्टों का सारांश: समय, प्रति घंटा दर, कार्यवार राशि और कुल देय" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-4-reports-en.png" alt="दैनिक रिपोर्टों का सारांश: समय, प्रति घंटा दर, कार्यवार राशि और कुल देय" loading="lazy"></div>
             <span class="step-n">4</span>
             <b>दैनिक रिपोर्ट</b>
             <span>काम के साथ दैनिक रिपोर्टें चलती हैं; अवधि के लिए रिपोर्ट: घंटे × प्रति घंटा दर।</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-5-cash-order.png" alt="नकद भुगतान आदेश (रूसी प्रपत्र KO-2), औपचारिकताएँ मॉड्यूल द्वारा बनाया गया" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-5-cash-order-en.png" alt="नकद भुगतान आदेश (रूसी प्रपत्र KO-2), औपचारिकताएँ मॉड्यूल द्वारा बनाया गया" loading="lazy"></div>
             <span class="step-n">5</span>
             <b>नकद भुगतान आदेश</b>
             <span>निष्पादक को भुगतान औपचारिकताएँ द्वारा बनाए गए नकद भुगतान आदेश से होता है।</span>
           </li>
         </ol>
-        <p class="chain-note">बड़ा करने के लिए चित्र पर क्लिक करें। “Radiomost VM-01” परियोजना (2025, दस्तावेज़ रूसी में) की सामग्री, जिसका अनुबंध कभी हस्ताक्षरित नहीं हुआ; व्यक्तिगत डेटा और ग्राहक से पत्राचार छिपाए गए हैं।</p>
+        <p class="chain-note">बड़ा करने के लिए चित्र पर क्लिक करें। “Radiomost VM-01” परियोजना (2025) की सामग्री, जिसका अनुबंध कभी हस्ताक्षरित नहीं हुआ; व्यक्तिगत डेटा और ग्राहक से पत्राचार छिपाए गए हैं।</p>
+      </div>
+    </div>
+
+    <div class="mod-panel" id="m-creport">
+      <div>
+        <h3>TeamTime C-Report</h3>
+        <p>ग्राहक के लिए काम की प्रगति — किसी एक अनुरोध की या पूरी परियोजना की, वहीं जहाँ ग्राहक को सुविधा हो।</p>
+        <ul class="check">
+          <li><b>ग्राहक पोर्टल के लिए API।</b> प्रगति का डेटा किसी बाहरी प्रणाली में जोड़ा जाता है, जैसे सपोर्ट टिकट प्रणाली (Support Tickets)।</li>
+          <li>अनुरोध के अनुसार: कार्य, निष्पादकों की रिपोर्ट और नियोजित / वास्तविक घंटे।</li>
+          <li>परियोजना के अनुसार: कार्य-लॉग और काम के प्रकार तथा निष्पादक के अनुसार आँकड़े।</li>
+          <li>तकनीकी विवरण और मध्यवर्ती परिणाम — स्वीकृति के लिए।</li>
+          <li>अतिरिक्त पत्राचार के बिना भरोसा: ग्राहक काम को वैसे ही देखता है जैसे प्रबंधक।</li>
+        </ul>
+      </div>
+      <div>
+        <figure>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+            <img src="../assets/img/creport-journal.jpg" alt="कार्य-लॉग और काम के प्रकार तथा निष्पादक के अनुसार आँकड़े" loading="lazy"></div>
+          <figcaption>कार्य-लॉग: रिपोर्ट, नियोजित / वास्तविक घंटे, काम के प्रकार और निष्पादक के अनुसार आँकड़े</figcaption>
+        </figure>
+        <figure style="margin-top:20px;max-width:420px">
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+            <img src="../assets/img/creport-task.jpg" alt="“दिया गया / आवश्यक / निर्देश” प्रारूप में कार्य" loading="lazy"></div>
+          <figcaption>कार्य: दिया गया / आवश्यक / निर्देश</figcaption>
+        </figure>
       </div>
     </div>
   </div>

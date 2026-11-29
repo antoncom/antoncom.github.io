@@ -49,6 +49,9 @@ def build(lang):
     html = html.replace('<html lang="ru">', f'<html lang="{lang}">')
     html = html.replace('content="ru_RU"', f'content="{locale}"')
     html = html.replace('assets/img/logo-teamtime.png', 'assets/img/logo-teamtime-en.png')
+    # скриншоты модуля «Формальности» — англоязычные версии
+    for n in ('formal-1-process', 'formal-2-decompose', 'formal-3-estimate', 'formal-4-reports', 'formal-5-cash-order'):
+        html = html.replace(f'assets/img/{n}.png', f'assets/img/{n}-en.png')
     html = html.replace('https://antoncom.github.io/makarenko/ru/', f'https://antoncom.github.io/makarenko/{mk}/')
     html = html.replace('<summary>RU</summary>', f'<summary>{lang.upper()}</summary>')
     html = html.replace('lang="ru" class="current"', 'lang="ru"').replace(f'href="../{lang}/" lang="{lang}"', f'href="../{lang}/" lang="{lang}" class="current"')

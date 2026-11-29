@@ -69,7 +69,7 @@
     <div class="facts">
       <div class="fact"><b>desde 2009</b><span>en el trabajo diario de los equipos</span></div>
       <div class="fact"><b>desde 2022</b><span>gestión del equipo remoto de I+D de OOO «Planta de Electrónica de Rostov»</span></div>
-      <div class="fact"><b>5 módulos</b><span>Registro, Calendario, BPM, Carrera, Formalidades</span></div>
+      <div class="fact"><b>6 módulos</b><span>Registro, Calendario, BPM, Carrera, Formalidades, C-Report</span></div>
       <div class="fact"><b>SaaS / servidor propio</b><span>nube o red interna de la empresa</span></div>
     </div>
   </div>
@@ -322,6 +322,7 @@
       <button class="mod-tab" data-target="m-bpm" role="tab" aria-selected="false"><img src="../assets/img/ic-bpm.png" alt=""><b>BPM</b><span>editor de procesos</span></button>
       <button class="mod-tab" data-target="m-career" role="tab" aria-selected="false"><img src="../assets/img/ic-career.png" alt=""><b>Carrera</b><span>experiencia y crecimiento</span></button>
       <button class="mod-tab" data-target="m-formal" role="tab" aria-selected="false"><img src="../assets/img/ic-doc.png" alt=""><b>Formalidades</b><span>documentos a partir de plantillas</span></button>
+      <button class="mod-tab" data-target="m-creport" role="tab" aria-selected="false"><img src="../assets/img/ic-cr.png" alt=""><b>C-Report</b><span>avance para el cliente</span></button>
     </div>
 
     <div class="mod-panel active" id="m-uchet">
@@ -339,16 +340,12 @@
           <li>Costes de tiempo y dinero por proyecto, tipo de trabajo y empleado.</li>
           <li>Informes de los empleados e informes finales por periodo.</li>
         </ul>
-        <h4>Portal del cliente (C-Report)</h4>
-        <ul class="check">
-          <li>Diario de trabajos, informes y horas planificadas / reales por proyecto.</li>
-          <li>Resultados intermedios, materiales e instrucciones.</li>
-        </ul>
+        <p class="muted">El cliente ve el avance del trabajo a través del módulo C-Report.</p>
       </div>
       <figure>
         <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
-          <img src="../assets/img/creport-journal.jpg" alt="Diario de trabajos y estadísticas por tipo de trabajo y ejecutor" loading="lazy"></div>
-        <figcaption>Diario de trabajos: informes, horas planificadas / reales, estadísticas por tipo de trabajo y ejecutor</figcaption>
+          <img src="../assets/img/uchet-cabinet.jpg" alt="Portal del empleado: tareas, especificación y panel de informes" loading="lazy"></div>
+        <figcaption>Portal del empleado: tareas, texto de la tarea y panel de informes del equipo</figcaption>
       </figure>
     </div>
 
@@ -434,37 +431,63 @@
         <h4>Cómo se ve en un proyecto real: del presupuesto al pago</h4>
         <ol class="chain-steps">
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-1-process.png" alt="Proceso principal del proyecto para el presupuesto: estudios técnicos, demo, diseño, desarrollo Front-End y Back-End, documentación — por carriles de ejecutores" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-1-process-en.png" alt="Proceso principal del proyecto para el presupuesto: estudios técnicos, demo, diseño, desarrollo Front-End y Back-End, documentación — por carriles de ejecutores" loading="lazy"></div>
             <span class="step-n">1</span>
             <b>Proceso del presupuesto</b>
             <span>Para el proyecto se crea un proceso principal: etapas de trabajo y roles de los ejecutores.</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-2-decompose.png" alt="Descomposición de las etapas en subtareas por los carriles «Dirección» y «Ejecutor»" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-2-decompose-en.png" alt="Descomposición de las etapas en subtareas por los carriles «Dirección» y «Ejecutor»" loading="lazy"></div>
             <span class="step-n">2</span>
             <b>Descomposición</b>
             <span>Las etapas se dividen en tareas de trabajo, cada una con sus horas planificadas.</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-3-estimate.png" alt="Presupuesto: lista de subtareas y horas por sección, total 462 horas / 15 semanas" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-3-estimate-en.png" alt="Presupuesto: lista de subtareas y horas por sección, total 462 horas / 15 semanas" loading="lazy"></div>
             <span class="step-n">3</span>
             <b>Presupuesto</b>
             <span>Formalidades genera el presupuesto de todo el proceso: 462 h / 15 semanas.</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-4-reports.png" alt="Informe de los informes diarios: tiempo, tarifa horaria, importes por tarea y total a pagar" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-4-reports-en.png" alt="Informe de los informes diarios: tiempo, tarifa horaria, importes por tarea y total a pagar" loading="lazy"></div>
             <span class="step-n">4</span>
             <b>Informes diarios</b>
             <span>El trabajo va acompañado de informes diarios; para el periodo, un informe: horas × tarifa horaria.</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-5-cash-order.png" alt="Orden de pago en efectivo (formulario ruso KO-2) generada por el módulo Formalidades" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-5-cash-order-en.png" alt="Orden de pago en efectivo (formulario ruso KO-2) generada por el módulo Formalidades" loading="lazy"></div>
             <span class="step-n">5</span>
             <b>Orden de pago</b>
             <span>El ejecutor cobra mediante una orden de pago en efectivo generada por Formalidades.</span>
           </li>
         </ol>
-        <p class="chain-note">Pulse una imagen para ampliarla. Materiales del proyecto «Radiomost VM-01» (2025, documentos en ruso), cuyo contrato nunca llegó a firmarse; los datos personales y la correspondencia con el cliente están ocultos.</p>
+        <p class="chain-note">Pulse una imagen para ampliarla. Materiales del proyecto «Radiomost VM-01» (2025), cuyo contrato nunca llegó a firmarse; los datos personales y la correspondencia con el cliente están ocultos.</p>
+      </div>
+    </div>
+
+    <div class="mod-panel" id="m-creport">
+      <div>
+        <h3>TeamTime C-Report</h3>
+        <p>El avance del trabajo para el cliente: de una solicitud concreta o del proyecto entero, allí donde le resulte cómodo.</p>
+        <ul class="check">
+          <li><b>API para el portal del cliente.</b> Los datos de avance se integran en un sistema externo, por ejemplo un sistema de incidencias (Support Tickets).</li>
+          <li>Por solicitud: tareas, informes de los ejecutores y horas planificadas / reales.</li>
+          <li>Por proyecto: diario de trabajos y estadísticas por tipo de trabajo y ejecutor.</li>
+          <li>Especificaciones y resultados intermedios, para su aprobación.</li>
+          <li>Confianza sin correspondencia de más: el cliente ve el trabajo igual que lo ve la dirección.</li>
+        </ul>
+      </div>
+      <div>
+        <figure>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+            <img src="../assets/img/creport-journal.jpg" alt="Diario de trabajos y estadísticas por tipo de trabajo y ejecutor" loading="lazy"></div>
+          <figcaption>Diario de trabajos: informes, horas planificadas / reales, estadísticas por tipo de trabajo y ejecutor</figcaption>
+        </figure>
+        <figure style="margin-top:20px;max-width:420px">
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+            <img src="../assets/img/creport-task.jpg" alt="Tarea en formato Dado / Requerido / Instrucciones" loading="lazy"></div>
+          <figcaption>Tarea: Dado / Requerido / Instrucciones</figcaption>
+        </figure>
       </div>
     </div>
   </div>

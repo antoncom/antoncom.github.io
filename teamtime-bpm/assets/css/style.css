@@ -144,7 +144,7 @@ figcaption{font-size:.86rem;color:var(--muted);margin-top:12px;text-align:center
 .ai-flow svg{width:100%;height:auto}
 
 /* Модули */
-.modules{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:56px}
+.modules{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-bottom:56px}
 .mod-tab{background:#fff;border:2px solid var(--line);border-radius:var(--radius);padding:22px 14px;text-align:center;cursor:pointer;transition:all .2s;font:inherit;color:inherit}
 .mod-tab img{width:72px;height:72px;object-fit:contain;margin:0 auto 12px}
 .mod-tab b{display:block;font-family:var(--font-head);font-size:1rem;color:var(--blue-900)}

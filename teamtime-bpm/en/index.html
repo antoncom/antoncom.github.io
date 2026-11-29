@@ -69,7 +69,7 @@
     <div class="facts">
       <div class="fact"><b>since 2009</b><span>in the daily work of teams</span></div>
       <div class="fact"><b>since 2022</b><span>managing the remote R&amp;D team of Rostov Electronics Plant LLC</span></div>
-      <div class="fact"><b>5 modules</b><span>Tracking, Calendar, BPM, Career, Formalities</span></div>
+      <div class="fact"><b>6 modules</b><span>Tracking, Calendar, BPM, Career, Formalities, C-Report</span></div>
       <div class="fact"><b>SaaS / own server</b><span>cloud or the company's internal network</span></div>
     </div>
   </div>
@@ -322,6 +322,7 @@
       <button class="mod-tab" data-target="m-bpm" role="tab" aria-selected="false"><img src="../assets/img/ic-bpm.png" alt=""><b>BPM</b><span>process editor</span></button>
       <button class="mod-tab" data-target="m-career" role="tab" aria-selected="false"><img src="../assets/img/ic-career.png" alt=""><b>Career</b><span>experience and growth</span></button>
       <button class="mod-tab" data-target="m-formal" role="tab" aria-selected="false"><img src="../assets/img/ic-doc.png" alt=""><b>Formalities</b><span>documents from templates</span></button>
+      <button class="mod-tab" data-target="m-creport" role="tab" aria-selected="false"><img src="../assets/img/ic-cr.png" alt=""><b>C-Report</b><span>work progress for clients</span></button>
     </div>
 
     <div class="mod-panel active" id="m-uchet">
@@ -339,16 +340,12 @@
           <li>Time and financial costs by project, type of work and employee.</li>
           <li>Employee reports and summary reports for a period.</li>
         </ul>
-        <h4>Client portal (C-Report)</h4>
-        <ul class="check">
-          <li>Work log, reports and planned / actual hours per project.</li>
-          <li>Interim results, materials and instructions.</li>
-        </ul>
+        <p class="muted">Clients see work progress through the C-Report module.</p>
       </div>
       <figure>
         <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
-          <img src="../assets/img/creport-journal.jpg" alt="Work log and statistics by type of work and performer" loading="lazy"></div>
-        <figcaption>Work log: reports, planned / actual hours, statistics by type of work and performer</figcaption>
+          <img src="../assets/img/uchet-cabinet.jpg" alt="Employee portal: tasks, task specification and report feed" loading="lazy"></div>
+        <figcaption>Employee portal: tasks, task text and the team's report feed</figcaption>
       </figure>
     </div>
 
@@ -434,37 +431,63 @@
         <h4>What it looks like on a real project: from estimate to payment</h4>
         <ol class="chain-steps">
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-1-process.png" alt="The project's main process for the estimate: technical research, demo, design, Front-End and Back-End development, documentation — in performer lanes" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-1-process-en.png" alt="The project's main process for the estimate: technical research, demo, design, Front-End and Back-End development, documentation — in performer lanes" loading="lazy"></div>
             <span class="step-n">1</span>
             <b>Estimate process</b>
             <span>A main process is created for the project: work stages and performer roles.</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-2-decompose.png" alt="Stages decomposed into working subtasks in the “Manager” and “Performer” lanes" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-2-decompose-en.png" alt="Stages decomposed into working subtasks in the “Manager” and “Performer” lanes" loading="lazy"></div>
             <span class="step-n">2</span>
             <b>Decomposition</b>
             <span>Stages are broken down into working tasks, each with planned hours.</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-3-estimate.png" alt="Estimate: list of subtasks and labour by section, total 462 hours / 15 weeks" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-3-estimate-en.png" alt="Estimate: list of subtasks and labour by section, total 462 hours / 15 weeks" loading="lazy"></div>
             <span class="step-n">3</span>
             <b>Estimate</b>
             <span>Formalities assembles an estimate for the whole process: 462 h / 15 weeks.</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-4-reports.png" alt="Report on daily reports: time, hourly rate, amounts per task and total payable" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-4-reports-en.png" alt="Report on daily reports: time, hourly rate, amounts per task and total payable" loading="lazy"></div>
             <span class="step-n">4</span>
             <b>Daily reports</b>
             <span>Work is accompanied by daily reports; for the period — a report: hours × hourly rate.</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-5-cash-order.png" alt="Cash disbursement order (Russian form KO-2) generated by the Formalities module" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-5-cash-order-en.png" alt="Cash disbursement order (Russian form KO-2) generated by the Formalities module" loading="lazy"></div>
             <span class="step-n">5</span>
             <b>Cash order</b>
             <span>The performer is paid by a cash disbursement order generated by Formalities.</span>
           </li>
         </ol>
-        <p class="chain-note">Click an image to enlarge it. Materials from the “Radiomost VM-01” project (2025, documents in Russian), whose contract was never signed; personal data and correspondence with the client are hidden.</p>
+        <p class="chain-note">Click an image to enlarge it. Materials from the “Radiomost VM-01” project (2025), whose contract was never signed; personal data and correspondence with the client are hidden.</p>
+      </div>
+    </div>
+
+    <div class="mod-panel" id="m-creport">
+      <div>
+        <h3>TeamTime C-Report</h3>
+        <p>Work progress for the client — for a single request or the whole project, wherever the client finds it convenient.</p>
+        <ul class="check">
+          <li><b>API for the client portal.</b> Progress data is embedded in an external system, for example a support ticket system.</li>
+          <li>For a request: tasks, performers’ reports and planned / actual hours.</li>
+          <li>For a project: the work log and statistics by type of work and performer.</li>
+          <li>Specifications and interim results — for approval.</li>
+          <li>Trust without extra correspondence: the client sees the work the same way the manager does.</li>
+        </ul>
+      </div>
+      <div>
+        <figure>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+            <img src="../assets/img/creport-journal.jpg" alt="Work log and statistics by type of work and performer" loading="lazy"></div>
+          <figcaption>Work log: reports, planned / actual hours, statistics by type of work and performer</figcaption>
+        </figure>
+        <figure style="margin-top:20px;max-width:420px">
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+            <img src="../assets/img/creport-task.jpg" alt="A task in the Given / Required / Instructions format" loading="lazy"></div>
+          <figcaption>Task: Given / Required / Instructions</figcaption>
+        </figure>
       </div>
     </div>
   </div>

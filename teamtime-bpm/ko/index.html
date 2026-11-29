@@ -69,7 +69,7 @@
     <div class="facts">
       <div class="fact"><b>2009년부터</b><span>팀의 일상 업무에 사용</span></div>
       <div class="fact"><b>2022년부터</b><span>‘로스토프 전자 공장’ 유한회사의 원격 R&amp;D 팀 관리</span></div>
-      <div class="fact"><b>5개 모듈</b><span>기록, 캘린더, BPM, 커리어, 서식</span></div>
+      <div class="fact"><b>6개 모듈</b><span>기록, 캘린더, BPM, 커리어, 서식, C-Report</span></div>
       <div class="fact"><b>SaaS / 자체 서버</b><span>클라우드 또는 기업 내부망</span></div>
     </div>
   </div>
@@ -322,6 +322,7 @@
       <button class="mod-tab" data-target="m-bpm" role="tab" aria-selected="false"><img src="../assets/img/ic-bpm.png" alt=""><b>BPM</b><span>프로세스 편집기</span></button>
       <button class="mod-tab" data-target="m-career" role="tab" aria-selected="false"><img src="../assets/img/ic-career.png" alt=""><b>커리어</b><span>경험과 성장</span></button>
       <button class="mod-tab" data-target="m-formal" role="tab" aria-selected="false"><img src="../assets/img/ic-doc.png" alt=""><b>서식</b><span>템플릿 기반 문서</span></button>
+      <button class="mod-tab" data-target="m-creport" role="tab" aria-selected="false"><img src="../assets/img/ic-cr.png" alt=""><b>C-Report</b><span>고객용 진행 현황</span></button>
     </div>
 
     <div class="mod-panel active" id="m-uchet">
@@ -339,16 +340,12 @@
           <li>프로젝트, 업무 유형, 직원별 시간 및 비용.</li>
           <li>직원 보고와 기간별 종합 보고서.</li>
         </ul>
-        <h4>고객 포털 (C-Report)</h4>
-        <ul class="check">
-          <li>프로젝트별 작업 일지, 보고, 계획 / 실제 시간.</li>
-          <li>중간 결과물, 자료, 지침.</li>
-        </ul>
+        <p class="muted">고객은 C-Report 모듈로 업무 진행 상황을 봅니다.</p>
       </div>
       <figure>
         <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
-          <img src="../assets/img/creport-journal.jpg" alt="작업 일지와 업무 유형·수행자별 통계" loading="lazy"></div>
-        <figcaption>작업 일지: 보고, 계획 / 실제 시간, 업무 유형·수행자별 통계</figcaption>
+          <img src="../assets/img/uchet-cabinet.jpg" alt="직원 포털: 과업, 과업 명세, 보고 피드" loading="lazy"></div>
+        <figcaption>직원 포털: 과업, 과업 내용, 팀 보고 피드</figcaption>
       </figure>
     </div>
 
@@ -434,37 +431,63 @@
         <h4>실제 프로젝트에서는 이렇게 보입니다: 견적에서 지급까지</h4>
         <ol class="chain-steps">
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-1-process.png" alt="견적을 위한 프로젝트 주 프로세스: 기술 조사, 데모, 디자인, Front-End·Back-End 개발, 문서화 — 수행자 레인별" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-1-process-en.png" alt="견적을 위한 프로젝트 주 프로세스: 기술 조사, 데모, 디자인, Front-End·Back-End 개발, 문서화 — 수행자 레인별" loading="lazy"></div>
             <span class="step-n">1</span>
             <b>견적 프로세스</b>
             <span>프로젝트에 대해 주 프로세스를 만듭니다: 작업 단계와 수행자 역할.</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-2-decompose.png" alt="‘리더’와 ‘수행자’ 레인에서 단계를 작업 하위 과업으로 분해" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-2-decompose-en.png" alt="‘리더’와 ‘수행자’ 레인에서 단계를 작업 하위 과업으로 분해" loading="lazy"></div>
             <span class="step-n">2</span>
             <b>분해</b>
             <span>단계를 작업 과업으로 나누고, 각 과업에 계획 시간을 정합니다.</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-3-estimate.png" alt="견적서: 하위 과업 목록과 섹션별 공수, 합계 462시간 / 15주" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-3-estimate-en.png" alt="견적서: 하위 과업 목록과 섹션별 공수, 합계 462시간 / 15주" loading="lazy"></div>
             <span class="step-n">3</span>
             <b>견적서</b>
             <span>서식 모듈이 전체 프로세스의 견적서를 만듭니다: 462시간 / 15주.</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-4-reports.png" alt="일일 보고 집계: 시간, 시간당 단가, 과업별 금액과 지급 총액" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-4-reports-en.png" alt="일일 보고 집계: 시간, 시간당 단가, 과업별 금액과 지급 총액" loading="lazy"></div>
             <span class="step-n">4</span>
             <b>일일 보고</b>
             <span>업무는 일일 보고와 함께 진행되며, 기간별로 보고서가 나옵니다: 시간 × 시간당 단가.</span>
           </li>
           <li class="step">
-            <div class="shot thumb"><img src="../assets/img/formal-5-cash-order.png" alt="서식 모듈로 생성한 현금 지급 전표(러시아 KO-2 양식)" loading="lazy"></div>
+            <div class="shot thumb"><img src="../assets/img/formal-5-cash-order-en.png" alt="서식 모듈로 생성한 현금 지급 전표(러시아 KO-2 양식)" loading="lazy"></div>
             <span class="step-n">5</span>
             <b>현금 지급 전표</b>
             <span>수행자는 서식 모듈이 생성한 현금 지급 전표로 보수를 받습니다.</span>
           </li>
         </ol>
-        <p class="chain-note">이미지를 클릭하면 확대됩니다. ‘Radiomost VM-01’ 프로젝트(2025년, 문서는 러시아어) 자료이며, 이 프로젝트의 계약은 끝내 체결되지 않았습니다. 개인정보와 고객과의 서신은 가렸습니다.</p>
+        <p class="chain-note">이미지를 클릭하면 확대됩니다. ‘Radiomost VM-01’ 프로젝트(2025년) 자료이며, 이 프로젝트의 계약은 끝내 체결되지 않았습니다. 개인정보와 고객과의 서신은 가렸습니다.</p>
+      </div>
+    </div>
+
+    <div class="mod-panel" id="m-creport">
+      <div>
+        <h3>TeamTime C-Report</h3>
+        <p>고객에게 업무 진행 상황을 — 개별 요청 단위로든 프로젝트 전체로든, 고객이 편한 곳에서 보여 줍니다.</p>
+        <ul class="check">
+          <li><b>고객 포털용 API.</b> 진행 데이터를 외부 시스템, 예를 들어 지원 티켓 시스템(Support Tickets)에 넣을 수 있습니다.</li>
+          <li>요청별: 과업, 수행자의 보고, 계획 / 실제 시간.</li>
+          <li>프로젝트별: 작업 일지와 업무 유형·수행자별 통계.</li>
+          <li>기술 명세와 중간 결과물 — 승인용.</li>
+          <li>불필요한 연락 없이 쌓이는 신뢰: 고객은 리더가 보는 것과 똑같이 업무를 봅니다.</li>
+        </ul>
+      </div>
+      <div>
+        <figure>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+            <img src="../assets/img/creport-journal.jpg" alt="작업 일지와 업무 유형·수행자별 통계" loading="lazy"></div>
+          <figcaption>작업 일지: 보고, 계획 / 실제 시간, 업무 유형·수행자별 통계</figcaption>
+        </figure>
+        <figure style="margin-top:20px;max-width:420px">
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
+            <img src="../assets/img/creport-task.jpg" alt="‘주어진 것 / 요구 사항 / 지침’ 형식의 과업" loading="lazy"></div>
+          <figcaption>과업: 주어진 것 / 요구 사항 / 지침</figcaption>
+        </figure>
       </div>
     </div>
   </div>
