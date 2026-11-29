@@ -415,10 +415,12 @@
       </div>
     </div>
 
-    <div class="mod-panel" id="m-formal">
-      <div>
-        <h3>TeamTime 서식</h3>
-        <p>템플릿으로 문서 생성 — 시스템에 이미 있는 데이터, 즉 프로세스, 보고, 고객 정보, 직원 정보를 활용합니다.</p>
+    <div class="mod-panel wide" id="m-formal">
+      <div class="formal-intro">
+        <div>
+          <h3>TeamTime 서식</h3>
+          <p>템플릿으로 문서 생성 — 시스템에 이미 있는 데이터, 즉 프로세스, 보고, 고객 정보, 직원 정보를 활용합니다.</p>
+        </div>
         <ul class="check">
           <li>고객용: 견적서, 작업 완료 확인서, 청구서, 표준 계약서.</li>
           <li>직원용: 계약서, 현금 지급 전표, 급여 계산.</li>
@@ -426,17 +428,43 @@
           <li>변수가 있는 사용자 정의 템플릿.</li>
         </ul>
       </div>
-      <div>
-        <figure>
-          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
-            <img src="../assets/img/formal-flow.jpg" alt="도식: BPM과 기록 데이터로 고객, 직원, 잠재 고객용 문서가 만들어진다" loading="lazy"></div>
-          <figcaption>문서는 어디에서 오는가</figcaption>
-        </figure>
-        <figure style="margin-top:20px">
-          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
-            <img src="../assets/img/formal-table.jpg" alt="생성된 문서 목록: 확인서, 청구서, 견적서, 현금 전표" loading="lazy"></div>
-          <figcaption>생성된 문서 대장</figcaption>
-        </figure>
+
+      
+      <div class="chain">
+        <h4>실제 프로젝트에서는 이렇게 보입니다: 견적에서 지급까지</h4>
+        <ol class="chain-steps">
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-1-process.png" alt="견적을 위한 프로젝트 주 프로세스: 기술 조사, 데모, 디자인, Front-End·Back-End 개발, 문서화 — 수행자 레인별" loading="lazy"></div>
+            <span class="step-n">1</span>
+            <b>견적 프로세스</b>
+            <span>프로젝트에 대해 주 프로세스를 만듭니다: 작업 단계와 수행자 역할.</span>
+          </li>
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-2-decompose.png" alt="‘리더’와 ‘수행자’ 레인에서 단계를 작업 하위 과업으로 분해" loading="lazy"></div>
+            <span class="step-n">2</span>
+            <b>분해</b>
+            <span>단계를 작업 과업으로 나누고, 각 과업에 계획 시간을 정합니다.</span>
+          </li>
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-3-estimate.png" alt="견적서: 하위 과업 목록과 섹션별 공수, 합계 462시간 / 15주" loading="lazy"></div>
+            <span class="step-n">3</span>
+            <b>견적서</b>
+            <span>서식 모듈이 전체 프로세스의 견적서를 만듭니다: 462시간 / 15주.</span>
+          </li>
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-4-reports.png" alt="일일 보고 집계: 시간, 시간당 단가, 과업별 금액과 지급 총액" loading="lazy"></div>
+            <span class="step-n">4</span>
+            <b>일일 보고</b>
+            <span>업무는 일일 보고와 함께 진행되며, 기간별로 보고서가 나옵니다: 시간 × 시간당 단가.</span>
+          </li>
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-5-cash-order.png" alt="서식 모듈로 생성한 현금 지급 전표(러시아 KO-2 양식)" loading="lazy"></div>
+            <span class="step-n">5</span>
+            <b>현금 지급 전표</b>
+            <span>수행자는 서식 모듈이 생성한 현금 지급 전표로 보수를 받습니다.</span>
+          </li>
+        </ol>
+        <p class="chain-note">이미지를 클릭하면 확대됩니다. ‘Radiomost VM-01’ 프로젝트(2025년, 문서는 러시아어) 자료이며, 이 프로젝트의 계약은 끝내 체결되지 않았습니다. 개인정보와 고객과의 서신은 가렸습니다.</p>
       </div>
     </div>
   </div>

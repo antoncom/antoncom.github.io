@@ -415,10 +415,12 @@
       </div>
     </div>
 
-    <div class="mod-panel" id="m-formal">
-      <div>
-        <h3>TeamTime Формальности</h3>
-        <p>Генерация отчётных документов по шаблонам — из тех же данных, что уже есть в системе: процессов, рапортов, реквизитов заказчиков и данных сотрудников.</p>
+    <div class="mod-panel wide" id="m-formal">
+      <div class="formal-intro">
+        <div>
+          <h3>TeamTime Формальности</h3>
+          <p>Генерация отчётных документов по шаблонам — из тех же данных, что уже есть в системе: процессов, рапортов, реквизитов заказчиков и данных сотрудников.</p>
+        </div>
         <ul class="check">
           <li>Заказчику: сметы, акты выполненных работ, счета, типовые договоры.</li>
           <li>Сотруднику: договоры, расходные кассовые ордера, начисление оплаты.</li>
@@ -426,17 +428,43 @@
           <li>Произвольные шаблоны с переменными.</li>
         </ul>
       </div>
-      <div>
-        <figure>
-          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
-            <img src="../assets/img/formal-flow.jpg" alt="Схема: из данных BPM и Учёта формируются документы для заказчика, сотрудника и клиента" loading="lazy"></div>
-          <figcaption>Откуда берутся документы</figcaption>
-        </figure>
-        <figure style="margin-top:20px">
-          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
-            <img src="../assets/img/formal-table.jpg" alt="Список сформированных документов: акты, счета, сметы, кассовые ордера" loading="lazy"></div>
-          <figcaption>Реестр сформированных документов</figcaption>
-        </figure>
+
+      <!-- Цепочка: от процесса-сметы до оплаты. Материалы проекта «Радиомост ВМ-01» -->
+      <div class="chain">
+        <h4>Как это выглядит на реальном проекте: от сметы до оплаты</h4>
+        <ol class="chain-steps">
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-1-process.png" alt="Главный процесс проекта для сметы: технические изыскания, демонстрация, дизайн, разработка Front-End и Back-End, документация — по дорожкам исполнителей" loading="lazy"></div>
+            <span class="step-n">1</span>
+            <b>Процесс для сметы</b>
+            <span>По проекту создаётся главный процесс: этапы работ и роли исполнителей.</span>
+          </li>
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-2-decompose.png" alt="Декомпозиция этапов на рабочие подзадания по дорожкам «Руководитель» и «Исполнитель»" loading="lazy"></div>
+            <span class="step-n">2</span>
+            <b>Декомпозиция</b>
+            <span>Этапы раскладываются на рабочие задания, у каждого — план часов.</span>
+          </li>
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-3-estimate.png" alt="Смета: перечень подзадач и трудозатраты по разделам, итого 462 часа / 15 недель" loading="lazy"></div>
+            <span class="step-n">3</span>
+            <b>Смета</b>
+            <span>Формальности собирают смету по всему процессу: 462 ч / 15 недель.</span>
+          </li>
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-4-reports.png" alt="Отчёт по ежедневным рапортам: время, цена часа, сумма по заданиям и итог к выдаче" loading="lazy"></div>
+            <span class="step-n">4</span>
+            <b>Ежедневные рапорты</b>
+            <span>Работа идёт с ежедневными рапортами; за период — отчёт: часы × цена часа.</span>
+          </li>
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-5-cash-order.png" alt="Расходный кассовый ордер по форме КО-2, сформированный модулем Формальности" loading="lazy"></div>
+            <span class="step-n">5</span>
+            <b>Кассовый ордер</b>
+            <span>Оплата исполнителю — по расходному кассовому ордеру, сформированному Формальностями.</span>
+          </li>
+        </ol>
+        <p class="chain-note">Нажмите на изображение, чтобы увеличить. Материалы проекта «Радиомост ВМ-01» (2025), договор по которому так и не был подписан; персональные данные и переписка с заказчиком скрыты.</p>
       </div>
     </div>
   </div>

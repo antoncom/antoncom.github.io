@@ -253,3 +253,25 @@ html[lang=hi]{--font-head:"Fira Sans Condensed","Noto Sans Devanagari",sans-seri
 html[lang=zh]{--font-head:"Fira Sans Condensed","Noto Sans SC",sans-serif;--font-body:"Fira Sans","Noto Sans SC",sans-serif}
 html[lang=ko]{--font-head:"Fira Sans Condensed","Noto Sans KR",sans-serif;--font-body:"Fira Sans","Noto Sans KR",sans-serif}
 html[lang=zh] body,html[lang=ko] body,html[lang=hi] body{line-height:1.75}
+
+/* Модуль «Формальности»: цепочка от сметы до оплаты */
+.mod-panel.wide.active{grid-template-columns:1fr;gap:36px}
+.formal-intro{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+.chain h4{margin-bottom:20px}
+.chain-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 18px;box-shadow:0 12px 30px -22px rgba(15,44,134,.45)}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-27px;top:72px;color:var(--red-line);font-family:var(--font-head);font-weight:700;font-size:1.6rem;line-height:1}
+.step .thumb{border-radius:10px;box-shadow:none;margin-bottom:14px}
+.step .thumb img{width:100%;height:150px;object-fit:cover;object-position:left top}
+.step .thumb:hover{transform:none}
+.step .thumb:hover img{opacity:.88}
+.step-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--font-head);font-weight:700;font-size:.85rem;margin-right:8px;vertical-align:1px}
+.step b{font-family:var(--font-head);font-weight:600;color:var(--blue-900);font-size:1.05rem}
+.step b+span{display:block;margin-top:6px;font-size:.9rem;color:var(--muted);line-height:1.5}
+.chain-note{margin:18px 0 0;font-size:.86rem;color:var(--muted)}
+@media (max-width:1000px){
+  .formal-intro{grid-template-columns:1fr;gap:10px}
+  .chain-steps{grid-template-columns:1fr;gap:38px;max-width:460px}
+  .step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-34px;transform:translateX(-50%)}
+  .step .thumb img{height:200px}
+}

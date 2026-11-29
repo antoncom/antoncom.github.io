@@ -1,4 +1,4 @@
-"""Собирает языковые версии /xx/index.html из /ru/index.html по таблицам перевода xx.py."""
+"""Собирает языковые версии /xx/index.html из /ru/index.html по словарям перевода xx.json («русская фраза» → «перевод»)."""
 import re, sys, json, importlib.util
 
 import os
@@ -21,13 +21,12 @@ LANGS = {
 def norm(s): return ' '.join(s.split())
 
 def build(lang):
-    spec = importlib.util.spec_from_file_location(lang, os.path.join(HERE, f'{lang}.py'))
-    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    tr = json.load(open(os.path.join(HERE, f'{lang}.json')))
     src = open(f'{SITE}/ru/index.html').read()
     src = re.sub(r'<!--.*?-->', '', src, flags=re.S)
     segs = json.load(open(os.path.join(HERE, 'segments.json')))
-    assert len(mod.T) == len(segs), (lang, len(mod.T), len(segs))
-    tr = dict(zip(segs, mod.T))
+    missing = [s for s in segs if s not in tr]
+    assert not missing, (lang, 'нет перевода:', missing[:5])
     out = []
     for tok in TAG.split(src):
         if tok.startswith('<') and not re.match(r'</?b\b|<br', tok):

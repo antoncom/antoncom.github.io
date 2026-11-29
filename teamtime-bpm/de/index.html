@@ -415,10 +415,12 @@
       </div>
     </div>
 
-    <div class="mod-panel" id="m-formal">
-      <div>
-        <h3>TeamTime Formalitäten</h3>
-        <p>Erstellung von Dokumenten aus Vorlagen — aus den Daten, die schon im System sind: Prozesse, Berichte, Kundendaten und Mitarbeiterdaten.</p>
+    <div class="mod-panel wide" id="m-formal">
+      <div class="formal-intro">
+        <div>
+          <h3>TeamTime Formalitäten</h3>
+          <p>Erstellung von Dokumenten aus Vorlagen — aus den Daten, die schon im System sind: Prozesse, Berichte, Kundendaten und Mitarbeiterdaten.</p>
+        </div>
         <ul class="check">
           <li>Für Kunden: Kostenvoranschläge, Leistungsbestätigungen, Rechnungen, Standardverträge.</li>
           <li>Für Mitarbeiter: Verträge, Auszahlungsbelege, Lohnberechnung.</li>
@@ -426,17 +428,43 @@
           <li>Eigene Vorlagen mit Variablen.</li>
         </ul>
       </div>
-      <div>
-        <figure>
-          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
-            <img src="../assets/img/formal-flow.jpg" alt="Schema: Aus BPM- und Erfassungsdaten entstehen Dokumente für Kunden, Mitarbeiter und Interessenten" loading="lazy"></div>
-          <figcaption>Woher die Dokumente kommen</figcaption>
-        </figure>
-        <figure style="margin-top:20px">
-          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
-            <img src="../assets/img/formal-table.jpg" alt="Liste erstellter Dokumente: Leistungsbestätigungen, Rechnungen, Kostenvoranschläge, Kassenbelege" loading="lazy"></div>
-          <figcaption>Verzeichnis erstellter Dokumente</figcaption>
-        </figure>
+
+      
+      <div class="chain">
+        <h4>So sieht es in einem echten Projekt aus: vom Kostenvoranschlag bis zur Bezahlung</h4>
+        <ol class="chain-steps">
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-1-process.png" alt="Hauptprozess des Projekts für den Kostenvoranschlag: technische Voruntersuchung, Demo, Design, Front-End- und Back-End-Entwicklung, Dokumentation — in Bahnen der Ausführenden" loading="lazy"></div>
+            <span class="step-n">1</span>
+            <b>Prozess für den Voranschlag</b>
+            <span>Für das Projekt wird ein Hauptprozess angelegt: Arbeitsphasen und Rollen der Ausführenden.</span>
+          </li>
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-2-decompose.png" alt="Zerlegung der Phasen in Arbeitsaufgaben in den Bahnen „Leitung“ und „Ausführender“" loading="lazy"></div>
+            <span class="step-n">2</span>
+            <b>Zerlegung</b>
+            <span>Die Phasen werden in Arbeitsaufgaben zerlegt, jede mit Plan-Stunden.</span>
+          </li>
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-3-estimate.png" alt="Kostenvoranschlag: Liste der Teilaufgaben und Aufwand je Abschnitt, gesamt 462 Stunden / 15 Wochen" loading="lazy"></div>
+            <span class="step-n">3</span>
+            <b>Kostenvoranschlag</b>
+            <span>Formalitäten erstellt den Kostenvoranschlag für den gesamten Prozess: 462 h / 15 Wochen.</span>
+          </li>
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-4-reports.png" alt="Auswertung der Tagesberichte: Zeit, Stundensatz, Beträge je Aufgabe und Auszahlungssumme" loading="lazy"></div>
+            <span class="step-n">4</span>
+            <b>Tagesberichte</b>
+            <span>Die Arbeit wird von Tagesberichten begleitet; für den Zeitraum entsteht ein Bericht: Stunden × Stundensatz.</span>
+          </li>
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-5-cash-order.png" alt="Auszahlungsbeleg (russisches Formular KO-2), erstellt mit dem Modul Formalitäten" loading="lazy"></div>
+            <span class="step-n">5</span>
+            <b>Auszahlungsbeleg</b>
+            <span>Der Ausführende wird per Auszahlungsbeleg bezahlt, den Formalitäten erstellt.</span>
+          </li>
+        </ol>
+        <p class="chain-note">Zum Vergrößern auf ein Bild klicken. Materialien aus dem Projekt „Radiomost VM-01“ (2025, Dokumente auf Russisch), dessen Vertrag nie unterzeichnet wurde; personenbezogene Daten und Korrespondenz mit dem Kunden sind ausgeblendet.</p>
       </div>
     </div>
   </div>

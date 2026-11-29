@@ -415,10 +415,12 @@
       </div>
     </div>
 
-    <div class="mod-panel" id="m-formal">
-      <div>
-        <h3>TeamTime 文书</h3>
-        <p>按模板生成文件 —— 使用系统中已有的数据：流程、报告、客户信息和员工数据。</p>
+    <div class="mod-panel wide" id="m-formal">
+      <div class="formal-intro">
+        <div>
+          <h3>TeamTime 文书</h3>
+          <p>按模板生成文件 —— 使用系统中已有的数据：流程、报告、客户信息和员工数据。</p>
+        </div>
         <ul class="check">
           <li>给客户：预算、工作验收单、发票、标准合同。</li>
           <li>给员工：合同、现金支出单、报酬计算。</li>
@@ -426,17 +428,43 @@
           <li>带变量的自定义模板。</li>
         </ul>
       </div>
-      <div>
-        <figure>
-          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
-            <img src="../assets/img/formal-flow.jpg" alt="示意图：由 BPM 和记账数据生成给客户、员工和潜在客户的文件" loading="lazy"></div>
-          <figcaption>文件从何而来</figcaption>
-        </figure>
-        <figure style="margin-top:20px">
-          <div class="shot"><div class="bar"><i></i><i></i><i></i></div>
-            <img src="../assets/img/formal-table.jpg" alt="已生成文件列表：验收单、发票、预算、现金单据" loading="lazy"></div>
-          <figcaption>已生成文件登记簿</figcaption>
-        </figure>
+
+      
+      <div class="chain">
+        <h4>真实项目中的样子：从预算到付款</h4>
+        <ol class="chain-steps">
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-1-process.png" alt="项目预算的主流程：技术调研、演示、设计、前端与后端开发、文档 —— 按执行者泳道排列" loading="lazy"></div>
+            <span class="step-n">1</span>
+            <b>预算流程</b>
+            <span>为项目创建主流程：工作阶段和执行者角色。</span>
+          </li>
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-2-decompose.png" alt="在“负责人”和“执行者”泳道中把阶段分解为工作子任务" loading="lazy"></div>
+            <span class="step-n">2</span>
+            <b>分解</b>
+            <span>各阶段被分解为工作任务，每项都有计划工时。</span>
+          </li>
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-3-estimate.png" alt="预算：子任务清单及各部分工作量，合计 462 小时 / 15 周" loading="lazy"></div>
+            <span class="step-n">3</span>
+            <b>预算</b>
+            <span>文书模块为整个流程生成预算：462 小时 / 15 周。</span>
+          </li>
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-4-reports.png" alt="每日报告汇总：时间、小时费率、各任务金额及应付总额" loading="lazy"></div>
+            <span class="step-n">4</span>
+            <b>每日报告</b>
+            <span>工作伴随每日报告；按周期形成报表：工时 × 小时费率。</span>
+          </li>
+          <li class="step">
+            <div class="shot thumb"><img src="../assets/img/formal-5-cash-order.png" alt="由文书模块生成的现金支出单（俄罗斯 KO-2 表格）" loading="lazy"></div>
+            <span class="step-n">5</span>
+            <b>现金支出单</b>
+            <span>执行者凭文书模块生成的现金支出单领取报酬。</span>
+          </li>
+        </ol>
+        <p class="chain-note">点击图片可放大。材料来自“Radiomost VM-01”项目（2025 年，文件为俄文），该项目合同最终未签署；个人数据及与客户的往来内容已隐去。</p>
       </div>
     </div>
   </div>
