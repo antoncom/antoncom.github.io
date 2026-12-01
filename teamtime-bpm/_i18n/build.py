@@ -52,6 +52,10 @@ def build(lang):
     # скриншоты модуля «Формальности» — англоязычные версии
     for n in ('formal-1-process', 'formal-2-decompose', 'formal-3-estimate', 'formal-4-reports', 'formal-5-cash-order'):
         html = html.replace(f'assets/img/{n}.png', f'assets/img/{n}-en.png')
+        html = html.replace(f'assets/img/{n}-crop.png', f'assets/img/{n}-crop-en.png')
+    # скриншоты интерфейса в разделах 3.1–3.4 и 4 — англоязычные версии
+    for n in ('uchet-cabinet', 'bpm-processes', 'creport-task', 'calendar-weekly', 'bpm-diagram', 'calendar', 'career-table', 'career-balance', 'creport-journal'):
+        html = html.replace(f'assets/img/{n}.jpg', f'assets/img/{n}-en.jpg')
     html = html.replace('https://antoncom.github.io/makarenko/ru/', f'https://antoncom.github.io/makarenko/{mk}/')
     html = html.replace('<summary>RU</summary>', f'<summary>{lang.upper()}</summary>')
     html = html.replace('lang="ru" class="current"', 'lang="ru"').replace(f'href="../{lang}/" lang="{lang}"', f'href="../{lang}/" lang="{lang}" class="current"')
