@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="UTF-8">
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>БР-02 — Обзор прошивки и состав ПО</title>
 <style>
@@ -111,6 +111,28 @@ footer { margin-top: 36pt; padding-top: 10pt; border-top: 1px solid #e2ddf2; fon
 .lead { font-size: 10.8pt; color: #3a3550; }
 .diagram { width: 100%; height: auto; display: block; margin: 8pt 0 4pt; }
 table.svc-tbl td:first-child { white-space: nowrap; font-weight: bold; color: #2b0a6e; }
+
+/* Applogic: инфографика и палитра операторов */
+.ap-fig { margin: 10pt 0 12pt; break-inside: avoid; }
+.ap-fig figcaption { font-size: 8.9pt; color: #5a5470; font-style: italic; margin-top: 4pt; line-height: 1.4; }
+div.feat { cursor: default; }
+div.feat:hover { box-shadow: none; transform: none; }
+.ops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8pt 0 12pt; }
+.ops > div { border: 1px solid #e2ddf2; border-radius: 8px; padding: 7pt 9pt; background: #faf9fd; break-inside: avoid; }
+.ops b { display: block; color: #2b0a6e; font-size: 9.4pt; margin-bottom: 4pt; }
+.ops span { display: block; font-size: 8.6pt; color: #5a5470; line-height: 1.35; margin-top: 3pt; }
+.ops i { font-style: normal; font: bold .95em 'DejaVu Sans Mono', Consolas, monospace; background: #ffd54a; color: #1d1d1f;
+         border-radius: 3px; padding: 0 4px; margin-right: 4px; }
+@media (max-width: 700px) { .ops { grid-template-columns: 1fr 1fr; } }
+
+/* код правил Applogic — как на вкладке «Правила → Код» */
+pre.lua { line-height: 1.55; }
+.lua .nd { background: #7c5cff; color: #fff; font-weight: bold; border-radius: 3px; padding: 1px 5px; }
+.lua .op { background: #000; color: #fff; font-weight: bold; border-radius: 2px; padding: 0 1px; }
+.lua .kw { color: #c792ea; }
+.lua .s  { color: #c3e88d; }
+.lua .f  { color: #82aaff; }
+@media print { pre.lua, pre.lua span { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style>
 </head>
 <body>
@@ -128,46 +150,46 @@ table.svc-tbl td:first-child { white-space: nowrap; font-weight: bold; color: #2
   <a class="sec" href="#tsmatconsole">AT-консоль</a>
   <a class="sec" href="#applogic">Applogic</a>
   <a class="up" href="#top" title="Наверх">↑</a>
-  <a href="firmware-overview-en.html" lang="en" title="English version" onclick="this.href='firmware-overview-en.html'+location.hash">EN</a>
+  <a href="firmware-overview-en.html" lang="en" title="English version" onclick="this.href=&#39;firmware-overview-en.html&#39;+location.hash">EN</a>
 </nav>
 <a id="top"></a>
 
 <div class="cover">
   <p class="t1">Обзор прошивки и состав ПО</p>
-  <p class="t2">Беспроводной LTE-роутер RZE БР-02 · прошивка 4.1.97 и новее</p>
+  <p class="t2">Беспроводной LTE-роутер RZE БР-02 · варианты 16M, 32M и 32M1S · прошивка 4.2.0 и новее</p>
   <svg class="flash" viewBox="0 0 800 292" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Уровни программного обеспечения прибора: оборудование, OpenWrt, сервисы прошивки, правила Applogic" font-family="DejaVu Sans, Arial, sans-serif">
   <defs>
-    <linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#4b1fb0"/></linearGradient>
-    <linearGradient id="gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a48cff"/><stop offset="1" stop-color="#7a5ad6"/></linearGradient>
+    <lineargradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c5cff"></stop><stop offset="1" stop-color="#4b1fb0"></stop></lineargradient>
+    <lineargradient id="gb" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a48cff"></stop><stop offset="1" stop-color="#7a5ad6"></stop></lineargradient>
   </defs>
   <!-- Applogic -->
-  <rect x="0" y="0" width="610" height="54" rx="8" fill="url(#ga)"/>
+  <rect x="0" y="0" width="610" height="54" rx="8" fill="url(#ga)"></rect>
   <text x="305" y="23" font-size="14" text-anchor="middle" fill="#fff" font-weight="bold">Applogic — правила поведения прибора</text>
   <text x="305" y="42" font-size="10.5" text-anchor="middle" fill="#e9e3ff">переключение Сим-карт · индикация · управление по SMS · аварии на входах GPIO · ваши правила</text>
   <!-- сервисы -->
-  <rect x="0" y="64" width="610" height="104" rx="8" fill="url(#gb)"/>
+  <rect x="0" y="64" width="610" height="104" rx="8" fill="url(#gb)"></rect>
   <text x="12" y="82" font-size="11" fill="#fff" font-weight="bold">Сервисы прошивки</text>
   <g font-size="10.5" text-anchor="middle" fill="#2b0a6e">
-    <rect x="12"  y="92" width="88" height="30" rx="5" fill="#fff"/><text x="56"  y="111">Tsmodem</text>
-    <rect x="108" y="92" width="88" height="30" rx="5" fill="#fff"/><text x="152" y="111">Tsmslot</text>
-    <rect x="204" y="92" width="88" height="30" rx="5" fill="#fff"/><text x="248" y="111">Tsmping</text>
-    <rect x="300" y="92" width="88" height="30" rx="5" fill="#fff"/><text x="344" y="111">Tsmsms</text>
-    <rect x="396" y="92" width="96" height="30" rx="5" fill="#fff"/><text x="444" y="111">Tsmgpio</text>
-    <rect x="500" y="92" width="98" height="30" rx="5" fill="#fff"/><text x="549" y="111">Tsmsignal</text>
-    <rect x="12"  y="130" width="136" height="30" rx="5" fill="#fff"/><text x="80"  y="149">Tsmjournal</text>
-    <rect x="156" y="130" width="136" height="30" rx="5" fill="#fff"/><text x="224" y="149">Tsmatconsole</text>
-    <rect x="300" y="130" width="298" height="30" rx="5" fill="rgba(255,255,255,.35)"/><text x="449" y="149" fill="#fff">системная шина UBUS</text>
+    <rect x="12" y="92" width="88" height="30" rx="5" fill="#fff"></rect><text x="56" y="111">Tsmodem</text>
+    <rect x="108" y="92" width="88" height="30" rx="5" fill="#fff"></rect><text x="152" y="111">Tsmslot</text>
+    <rect x="204" y="92" width="88" height="30" rx="5" fill="#fff"></rect><text x="248" y="111">Tsmping</text>
+    <rect x="300" y="92" width="88" height="30" rx="5" fill="#fff"></rect><text x="344" y="111">Tsmsms</text>
+    <rect x="396" y="92" width="96" height="30" rx="5" fill="#fff"></rect><text x="444" y="111">Tsmgpio</text>
+    <rect x="500" y="92" width="98" height="30" rx="5" fill="#fff"></rect><text x="549" y="111">Tsmsignal</text>
+    <rect x="12" y="130" width="136" height="30" rx="5" fill="#fff"></rect><text x="80" y="149">Tsmjournal</text>
+    <rect x="156" y="130" width="136" height="30" rx="5" fill="#fff"></rect><text x="224" y="149">Tsmatconsole</text>
+    <rect x="300" y="130" width="298" height="30" rx="5" fill="rgba(255,255,255,.35)"></rect><text x="449" y="149" fill="#fff">системная шина UBUS</text>
   </g>
   <!-- OpenWrt -->
-  <rect x="0" y="178" width="610" height="44" rx="8" fill="#e9e5f5" stroke="#c9bdf0"/>
+  <rect x="0" y="178" width="610" height="44" rx="8" fill="#e9e5f5" stroke="#c9bdf0"></rect>
   <text x="305" y="198" font-size="12.5" text-anchor="middle" fill="#3a2a6e" font-weight="bold">OpenWrt 22.03</text>
   <text x="305" y="214" font-size="10" text-anchor="middle" fill="#6a5a9e">Linux · настройки UCI (/etc/config) · сеть, VPN, межсетевой экран</text>
   <!-- оборудование -->
-  <rect x="0" y="232" width="610" height="44" rx="8" fill="#f4f2fa" stroke="#d7d0ec"/>
+  <rect x="0" y="232" width="610" height="44" rx="8" fill="#f4f2fa" stroke="#d7d0ec"></rect>
   <text x="305" y="252" font-size="12" text-anchor="middle" fill="#3a2a6e" font-weight="bold">Оборудование</text>
   <text x="305" y="268" font-size="10" text-anchor="middle" fill="#6a5a9e">LTE-модем и 2 слота Сим-карт · порты XP2 (GPIO) · LED · RS232 / RS485 · Ethernet</text>
   <!-- управление -->
-  <rect x="628" y="0" width="172" height="276" rx="8" fill="#e8f5ec" stroke="#8fcca3"/>
+  <rect x="628" y="0" width="172" height="276" rx="8" fill="#e8f5ec" stroke="#8fcca3"></rect>
   <text x="714" y="26" font-size="12" text-anchor="middle" fill="#1b5e20" font-weight="bold">Управление</text>
   <g font-size="10.5" text-anchor="middle" fill="#2e7d32">
     <text x="714" y="62">Веб-интерфейс</text>
@@ -179,11 +201,11 @@ table.svc-tbl td:first-child { white-space: nowrap; font-weight: bold; color: #2
     <text x="714" y="224">Мониторинг</text>
     <text x="714" y="240" font-size="9.5">например, Zabbix</text>
   </g>
-  <path d="M614 138 h10" stroke="#2e7d32" stroke-width="1.5"/>
+  <path d="M614 138 h10" stroke="#2e7d32" stroke-width="1.5"></path>
 </svg>
   <div class="meta">
     Руководство пользователя и администратора прибора.<br>
-    ООО «Ростовский завод электроники» · редакция 1, ноябрь 2026
+    ООО «Ростовский завод электроники» · редакция 2, декабрь 2026
   </div>
 </div>
 
@@ -212,6 +234,10 @@ VPN, межсетевой экран, DHCP — дополнены собстве
 и портами ввода-вывода. Поведение прибора задают <b>правила Applogic</b>: их можно изменить или дописать
 без выпуска новой прошивки.</p>
 
+<p>С версии <b>4.2.0</b> прошивка общая для всех вариантов прибора — БР-02/16M, БР-02/32M (A/B) и БР-02/32M1S:
+одинаковые сервисы, веб-интерфейс и правила. Варианты отличаются только разметкой флеш-памяти
+и способом обновления.</p>
+
 <div class="features">
   <a class="feat" href="#tsmodem"><span class="ic">LTE</span><b>Состояние сотовой сети</b>
     <span>Сим-карта, регистрация, сигнал, 2G/3G/4G, провайдер, баланс — в веб-интерфейсе и по запросу.</span></a>
@@ -226,12 +252,13 @@ VPN, межсетевой экран, DHCP — дополнены собстве
   <a class="feat" href="#tsmjournal"><span class="ic">≡</span><b>Журнал событий</b>
     <span>Понятная история: переключения Сим-карт, пропажа связи, срабатывания входов.</span></a>
   <a class="feat wide" href="#applogic"><span class="ic">{ }</span><b>Applogic — поведение прибора задаётся правилами</b>
-    <span>Готовые правила для типовых задач и возможность написать свои: без программирования сервисов и новой прошивки.</span></a>
+    <span>Готовые правила для типовых задач и возможность написать свои — в том числе с помощью ИИ-ассистента:
+    без программирования сервисов и новой прошивки. С 4.2.0 — своя страница в веб-интерфейсе.</span></a>
 </div>
 
 <h2>Состав ПО</h2>
 <table class="svc-tbl">
-  <tr><th>Сервис</th><th>Назначение</th><th>Где настраивается</th></tr>
+  <tbody><tr><th>Сервис</th><th>Назначение</th><th>Где настраивается</th></tr>
   <tr><td><a href="#tsmodem">Tsmodem</a></td><td>Работа с LTE-модемом: состояние сети, провайдер, баланс, передача SMS и AT-команд</td><td>«Сим-карты» в веб-интерфейсе, <code>/etc/config/tsmodem</code></td></tr>
   <tr><td><a href="#tsmslot">Tsmslot</a></td><td>Переключение слотов Сим-карт</td><td>не требует настройки</td></tr>
   <tr><td><a href="#tsmping">Tsmping</a></td><td>Проверка доступа в Интернет через сотовую сеть</td><td>хост проверки — в настройках Сим-карт</td></tr>
@@ -240,12 +267,13 @@ VPN, межсетевой экран, DHCP — дополнены собстве
   <tr><td><a href="#tsmsignal">Tsmsignal</a></td><td>Светодиод LED1 (SIGNAL)</td><td>не требует настройки</td></tr>
   <tr><td><a href="#tsmjournal">Tsmjournal</a></td><td>Журнал событий прибора</td><td>«Журнал событий» в веб-интерфейсе</td></tr>
   <tr><td><a href="#tsmatconsole">Tsmatconsole</a></td><td>Консоль AT-команд модема в веб-интерфейсе</td><td>не требует настройки</td></tr>
-  <tr><td><a href="#applogic">Applogic</a></td><td>Правила поведения прибора</td><td>файлы правил, отладка в консоли</td></tr>
+  <tr><td><a href="#applogic">Applogic</a></td><td>Правила поведения прибора</td><td>«Правила Applogic» в веб-интерфейсе, свои правила — <code>/etc/applogic/rule/</code></td></tr>
   <tr><td>Tsmail</td><td>Отправка писем с прибора (например, длинного ответа на SMS-команду)</td><td><code>/etc/config/tsmail</code></td></tr>
-</table>
+</tbody></table>
 
 <div class="note"><b>Обновление прошивки.</b> Как обновить прошивку, откатиться на запасную и сбросить прибор
-к заводским настройкам — в отдельном документе <a href="rollback.html">«Откат и безопасное обновление прошивки»</a>.</div>
+к заводским настройкам — для каждого из трёх вариантов — в отдельном документе
+<a href="rollback.html">«Откат и безопасное обновление прошивки»</a>.</div>
 
 <!-- ======================================================================= -->
 <h1 id="arch">2. Как устроено ПО</h1>
@@ -255,46 +283,47 @@ VPN, межсетевой экран, DHCP — дополнены собстве
 
 <svg class="diagram" viewBox="0 0 800 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Пример: Сим-карта потеряла сеть, правило Applogic переключает слот, пишет журнал и отправляет SMS" font-family="DejaVu Sans, Arial, sans-serif">
   <defs>
-    <linearGradient id="gc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#4b1fb0"/></linearGradient>
-    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7c5cff"/></marker>
+    <lineargradient id="gc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c5cff"></stop><stop offset="1" stop-color="#4b1fb0"></stop></lineargradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7c5cff"></path></marker>
   </defs>
   <text x="0" y="14" font-size="12" fill="#2b0a6e" font-weight="bold">Пример правила: Сим-карта в слоте 1 потеряла сеть</text>
   <g font-size="10.5" text-anchor="middle">
-    <rect x="0" y="40" width="150" height="58" rx="8" fill="#f4f2fa" stroke="#d7d0ec"/>
+    <rect x="0" y="40" width="150" height="58" rx="8" fill="#f4f2fa" stroke="#d7d0ec"></rect>
     <text x="75" y="64" fill="#3a2a6e" font-weight="bold">LTE-модем</text>
     <text x="75" y="81" fill="#6a5a9e" font-size="9.5">нет регистрации</text>
 
-    <rect x="190" y="40" width="150" height="58" rx="8" fill="#fff" stroke="#a48cff"/>
+    <rect x="190" y="40" width="150" height="58" rx="8" fill="#fff" stroke="#a48cff"></rect>
     <text x="265" y="64" fill="#2b0a6e" font-weight="bold">Tsmodem</text>
     <text x="265" y="81" fill="#6a5a9e" font-size="9.5">reg = 0</text>
 
-    <rect x="380" y="30" width="190" height="78" rx="8" fill="url(#gc)"/>
+    <rect x="380" y="30" width="190" height="78" rx="8" fill="url(#gc)"></rect>
     <text x="475" y="56" fill="#fff" font-weight="bold">Правило Applogic</text>
     <text x="475" y="74" fill="#e9e3ff" font-size="9.5">нет сети дольше</text>
     <text x="475" y="88" fill="#e9e3ff" font-size="9.5">заданного времени</text>
 
-    <rect x="620" y="0" width="180" height="44" rx="8" fill="#fff" stroke="#a48cff"/>
+    <rect x="620" y="0" width="180" height="44" rx="8" fill="#fff" stroke="#a48cff"></rect>
     <text x="710" y="20" fill="#2b0a6e" font-weight="bold">Tsmslot</text>
     <text x="710" y="35" fill="#6a5a9e" font-size="9.5">переключить на слот 2</text>
 
-    <rect x="620" y="54" width="180" height="44" rx="8" fill="#fff" stroke="#a48cff"/>
+    <rect x="620" y="54" width="180" height="44" rx="8" fill="#fff" stroke="#a48cff"></rect>
     <text x="710" y="74" fill="#2b0a6e" font-weight="bold">Tsmjournal</text>
     <text x="710" y="89" fill="#6a5a9e" font-size="9.5">запись в журнал</text>
 
-    <rect x="620" y="108" width="180" height="44" rx="8" fill="#fff" stroke="#a48cff"/>
+    <rect x="620" y="108" width="180" height="44" rx="8" fill="#fff" stroke="#a48cff"></rect>
     <text x="710" y="128" fill="#2b0a6e" font-weight="bold">Tsmsms</text>
     <text x="710" y="143" fill="#6a5a9e" font-size="9.5">SMS дежурному</text>
   </g>
-  <path d="M150 69 H186" stroke="#7c5cff" stroke-width="1.8" marker-end="url(#ar)"/>
-  <path d="M340 69 H376" stroke="#7c5cff" stroke-width="1.8" marker-end="url(#ar)"/>
-  <path d="M570 55 C595 40 600 22 616 22" stroke="#7c5cff" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>
-  <path d="M570 72 H616" stroke="#7c5cff" stroke-width="1.8" marker-end="url(#ar)"/>
-  <path d="M570 90 C595 105 600 130 616 130" stroke="#7c5cff" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>
+  <path d="M150 69 H186" stroke="#7c5cff" stroke-width="1.8" marker-end="url(#ar)"></path>
+  <path d="M340 69 H376" stroke="#7c5cff" stroke-width="1.8" marker-end="url(#ar)"></path>
+  <path d="M570 55 C595 40 600 22 616 22" stroke="#7c5cff" stroke-width="1.8" fill="none" marker-end="url(#ar)"></path>
+  <path d="M570 72 H616" stroke="#7c5cff" stroke-width="1.8" marker-end="url(#ar)"></path>
+  <path d="M570 90 C595 105 600 130 616 130" stroke="#7c5cff" stroke-width="1.8" fill="none" marker-end="url(#ar)"></path>
   <text x="400" y="190" font-size="11" text-anchor="middle" fill="#3a2a6e">Сервисы сообщают о состоянии и выполняют команды; что и когда делать, решает правило.</text>
 </svg>
 
 <p>Поэтому поведение прибора меняется правкой правил, а не сервисов: например, можно отправлять SMS
-только в рабочее время или переключать Сим-карту не через 5, а через 2 минуты.</p>
+только в рабочее время или переключать Сим-карту не через 5, а через 2 минуты. Как устроено правило —
+в <a href="#applogic">разделе 11</a>.</p>
 
 <h2>Работа из консоли</h2>
 <p>Всё, что описано в этом документе, доступно по SSH. Сервисы управляются стандартно для OpenWrt,
@@ -327,14 +356,14 @@ VPN, межсетевой экран, DHCP — дополнены собстве
 <p><code>value</code> — значение, <code>updated</code> — когда последний раз проверялось, <code>changed</code> — когда последний раз изменилось (Unix-время).</p>
 
 <table>
-  <tr><th style="width:20%">Команда</th><th>value</th></tr>
+  <tbody><tr><th style="width:20%">Команда</th><th>value</th></tr>
   <tr><td><code>cpin</code></td><td><code>true</code> — Сим-карта в слоте, <code>false</code> — нет</td></tr>
   <tr><td><code>reg</code></td><td>регистрация: <code>1</code> — зарегистрирована, <code>5</code> — роуминг, <code>0</code> — нет, <code>2</code> — поиск сети, <code>3</code> — отказ, <code>7</code> — идёт переключение Сим-карты</td></tr>
   <tr><td><code>signal</code></td><td>уровень сигнала, <code>0</code>…<code>100</code> %</td></tr>
   <tr><td><code>netmode</code></td><td><code>2G</code>, <code>3G</code> или <code>4G</code></td></tr>
   <tr><td><code>provider_name</code></td><td>имя провайдера; в <code>comment</code> — код сети, например <code>25001</code></td></tr>
   <tr><td><code>balance</code></td><td>баланс; в <code>comment</code> — текст ответа оператора</td></tr>
-</table>
+</tbody></table>
 
 <p>При переключении Сим-карты значения сбрасываются; данные новой карты появляются через 10–30 секунд.</p>
 
@@ -394,10 +423,10 @@ config sim 'sim_1'
 
 <h2>Результат</h2>
 <table>
-  <tr><th style="width:20%">Поле</th><th>Значение</th></tr>
+  <tbody><tr><th style="width:20%">Поле</th><th>Значение</th></tr>
   <tr><td><code>value</code></td><td>последний пинг: <code>1</code> — хост доступен, <code>0</code> — нет</td></tr>
   <tr><td><code>stable</code></td><td>устойчивый результат: <code>0</code> — сразу, как пинг не прошёл; <code>1</code> — только если пинг проходит 10 секунд подряд</td></tr>
-</table>
+</tbody></table>
 <p>Для решения «есть ли Интернет» используйте <code>stable</code>: он не реагирует на кратковременное появление связи.</p>
 
 <pre><span class="p">#</span> ubus call tsmping check           <span class="c"># текущее состояние</span>
@@ -456,12 +485,12 @@ config sms_command
 (<b>«Службы → Порты GPIO (XP2)»</b>) как <b>вход</b> или <b>выход</b>.</p>
 
 <table>
-  <tr><th style="width:30%">Режим</th><th>Что на клемме</th></tr>
+  <tbody><tr><th style="width:30%">Режим</th><th>Что на клемме</th></tr>
   <tr><td>вход</td><td>прибор следит, есть ли на клемме напряжение; при срабатывании — SMS, скрипт или правило Applogic</td></tr>
   <tr><td>выход «+12 В»</td><td>подано +12 В</td></tr>
   <tr><td>выход «Земля»</td><td>клемма замкнута на землю (например, для включения реле)</td></tr>
   <tr><td>выход «Откл.»</td><td>клемма свободна</td></tr>
-</table>
+</tbody></table>
 
 <div class="warn"><b>Внимание.</b> Не подключайте VCC, GND или другой выход к каналу, настроенному как выход: это
 короткое замыкание. У входов нет подтягивающего резистора: свободный вход может давать ложные срабатывания.</div>
@@ -529,25 +558,131 @@ config journal 'interval'
 <p class="lead">Applogic выполняет <b>правила</b> — сценарии поведения прибора. Чтобы изменить поведение,
 не нужно писать сервис или выпускать новую прошивку: достаточно поправить готовое правило или написать своё.</p>
 
-<p>Правило — файл на Lua в каталоге <code>/usr/lib/lua/applogic/rule/</code>; имя задаёт номер:
-<code>01_rule.lua</code>, <code>02_rule.lua</code>… Правило состоит из <b>узлов</b> — шагов со значением
-(«есть ли Сим-карта», «сколько секунд ждать»). Узел выполняет <b>операторы</b> — типовые действия: получить данные
-от сервиса, подождать, записать в журнал, отправить SMS. Applogic проходит все правила примерно раз в секунду.</p>
+<p>Правило — небольшой файл на Lua. Оно состоит из <b>узлов</b> — шагов со значением
+(«есть ли Сим-карта», «сколько секунд ещё ждать»). Узел собирается из <b>операторов</b> — готовых «кубиков»:
+получить данные от сервиса, подождать, записать в журнал, отправить команду. Applogic проходит все правила
+по порядку номеров примерно раз в секунду.</p>
 
-<pre><span class="c">-- узел правила: есть ли Сим-карта в слоте</span>
-sim = {
-    ["note"] = [[ Сим-карта в слоте: "true" / "false" ]],
-    ["load-ubus"] = function (nodes)
-        return {
-            object = "tsmodem.driver",
-            method = "cpin",
+<figure class="ap-fig">
+<svg class="diagram" viewBox="0 0 800 346" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Правило Applogic как нить с узлами: правило 07_rule переключает Сим-карту при отсутствии Интернета; узел switch собран из операторов note, skip, call-ubus и hold" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <lineargradient id="ap-bg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#4b1fb0"></stop><stop offset="1" stop-color="#2b0a6e"></stop></lineargradient>
+    <marker id="ap-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c9bdf0"></path></marker>
+  </defs>
+  <rect x="0" y="0" width="800" height="346" rx="12" fill="url(#ap-bg)"></rect>
+  <text x="22" y="30" font-size="13" fill="#fff" font-weight="bold">Правило — нить с узлами</text>
+  <text x="778" y="30" font-size="10.5" fill="#c9bdf0" text-anchor="end">↻ все правила по порядку номеров, ≈ раз в секунду</text>
+
+  <!-- соседние правила (бледные нити) -->
+  <g stroke="#a48cff" stroke-width="2" opacity=".45" fill="none">
+    <circle cx="40" cy="66" r="7"></circle><path d="M40 73 V300"></path>
+    <circle cx="82" cy="66" r="7"></circle><path d="M82 73 V300"></path>
+    <circle cx="124" cy="66" r="7"></circle><path d="M124 73 V300"></path>
+  </g>
+  <g fill="#a48cff" opacity=".55">
+    <circle cx="40" cy="110" r="5"></circle><circle cx="40" cy="150" r="5"></circle><circle cx="40" cy="190" r="5"></circle>
+    <circle cx="82" cy="110" r="5"></circle><circle cx="82" cy="150" r="5"></circle><circle cx="82" cy="190" r="5"></circle><circle cx="82" cy="230" r="5"></circle>
+    <circle cx="124" cy="110" r="5"></circle><circle cx="124" cy="150" r="5"></circle><circle cx="124" cy="190" r="5"></circle>
+  </g>
+  <g font-size="9.5" fill="#c9bdf0" text-anchor="middle" font-family="DejaVu Sans Mono, monospace">
+    <text x="40" y="52">01</text><text x="82" y="52">02</text><text x="124" y="52">06</text>
+  </g>
+  <text x="160" y="190" font-size="14" fill="#c9bdf0" text-anchor="middle">…</text>
+  <path d="M30 322 H150" stroke="#c9bdf0" stroke-width="1.3" marker-end="url(#ap-ar)"></path>
+  <text x="22" y="338" font-size="9.5" fill="#c9bdf0">порядок выполнения</text>
+
+  <!-- основное правило -->
+  <circle cx="230" cy="66" r="9" fill="none" stroke="#fff" stroke-width="2.5"></circle>
+  <path d="M230 75 V306" stroke="#fff" stroke-width="2.5"></path>
+  <text x="246" y="62" font-size="11" fill="#fff" font-weight="bold" font-family="DejaVu Sans Mono, monospace">07_rule</text>
+  <text x="246" y="76" font-size="9.5" fill="#c9bdf0">нет Интернета →</text><text x="246" y="88" font-size="9.5" fill="#c9bdf0">другая Сим-карта</text>
+
+  <g font-size="10.5" font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
+    <rect x="196" y="98" width="68" height="22" rx="5" fill="#fff"></rect><text x="230" y="113" fill="#2b0a6e">sim</text>
+    <rect x="196" y="138" width="68" height="22" rx="5" fill="#fff"></rect><text x="230" y="153" fill="#2b0a6e">ping</text>
+    <rect x="196" y="178" width="68" height="22" rx="5" fill="#fff"></rect><text x="230" y="193" fill="#2b0a6e">wait</text>
+    <rect x="196" y="218" width="68" height="22" rx="5" fill="#ffd54a"></rect><text x="230" y="233" fill="#2b0a6e" font-weight="bold">switch</text>
+    <rect x="196" y="258" width="68" height="22" rx="5" fill="#fff"></rect><text x="230" y="273" fill="#2b0a6e">log</text>
+  </g>
+  <g font-size="10" fill="#e9e3ff">
+    <text x="274" y="113">Сим-карта в слоте?</text>
+    <text x="274" y="153">Интернет есть?</text>
+    <text x="274" y="193">120 с без Интернета</text>
+    <text x="274" y="233" fill="#ffd54a">переключить слот</text>
+    <text x="274" y="273">запись в журнал</text>
+  </g>
+  <path d="M378 229 H420" stroke="#ffd54a" stroke-width="1.5" stroke-dasharray="4 3"></path>
+
+  <!-- раскрытый узел -->
+  <rect x="424" y="54" width="358" height="262" rx="10" fill="rgba(255,255,255,.07)" stroke="#a48cff" stroke-dasharray="5 4"></rect>
+  <text x="442" y="80" font-size="11.5" fill="#ffd54a" font-family="DejaVu Sans Mono, monospace" font-weight="bold">switch = {</text>
+  <g font-size="10" font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
+    <rect x="456" y="96" width="98" height="20" rx="4" fill="#ffd54a"></rect><text x="505" y="110" fill="#1d1d1f">["note"]</text>
+    <rect x="456" y="140" width="98" height="20" rx="4" fill="#ffd54a"></rect><text x="505" y="154" fill="#1d1d1f">["skip"]</text>
+    <rect x="456" y="184" width="98" height="20" rx="4" fill="#ffd54a"></rect><text x="505" y="198" fill="#1d1d1f">["call-ubus"]</text>
+    <rect x="456" y="228" width="98" height="20" rx="4" fill="#ffd54a"></rect><text x="505" y="242" fill="#1d1d1f">["hold"]</text>
+  </g>
+  <g font-size="10" fill="#fff">
+    <text x="566" y="110">«Переключить Сим-карту»</text>
+    <text x="566" y="150">пропустить, пока ожидание</text><text x="566" y="163" fill="#c9bdf0">в узле wait не закончилось</text>
+    <text x="566" y="194">tsmslot switch → другой слот</text><text x="566" y="207" fill="#c9bdf0">команда сервису по UBUS</text>
+    <text x="566" y="238">60 с не повторять:</text><text x="566" y="251" fill="#c9bdf0">карте нужно время на регистрацию</text>
+  </g>
+  <text x="442" y="276" font-size="11.5" fill="#ffd54a" font-family="DejaVu Sans Mono, monospace" font-weight="bold">},</text>
+  <text x="603" y="302" font-size="9.5" fill="#c9bdf0" text-anchor="middle">операторы выполняются сверху вниз; результат — значение узла</text>
+</svg>
+<figcaption>Упрощённый пример. Каждый узел подписан оператором <code>["note"]</code>, поэтому правило читается
+по узлам сверху вниз, а в отладке видно значение каждого узла на каждом проходе.</figcaption>
+</figure>
+
+<h2>Операторы — «кубики» узлов</h2>
+<p>Набор операторов небольшой и одинаковый для всех правил; каждое действие в правиле видно явно.</p>
+<div class="ops">
+  <div><b>Получить данные</b><span><i>load-ubus</i> запросить сервис</span><span><i>subscribe</i> ждать событие</span></div>
+  <div><b>Действие</b><span><i>call-ubus</i> команда сервису</span><span><i>func</i> свой код на Lua</span></div>
+  <div><b>Время</b><span><i>countdown</i> обратный отсчёт</span><span><i>hold</i> удержать значение</span></div>
+  <div><b>Ход правила</b><span><i>skip</i> пропустить остаток узла</span><span><i>break</i> прервать правило</span></div>
+  <div><b>Память</b><span><i>save</i> до следующего прохода</span><span><i>default</i> значение по умолчанию</span></div>
+  <div><b>Сообщить</b><span><i>journal</i> журнал событий</span><span><i>websocket</i> в веб-интерфейс</span></div>
+  <div><b>Описание</b><span><i>note</i> название узла</span></div>
+  <div><b>Несколько устройств</b><span><i>for_each</i> копия правила на каждое</span></div>
+</div>
+
+<pre class="lua"><span class="c">-- узел правила: есть ли Сим-карта в слоте</span>
+<span class="nd">sim</span> = {
+    <span class="op">["note"]</span> = <span class="s">[[ Сим-карта в слоте: "true" / "false" ]]</span>,
+    <span class="op">["load-ubus"]</span> = <span class="kw">function</span> (nodes)
+        <span class="kw">return</span> {
+            object = <span class="s">"tsmodem.driver"</span>,
+            method = <span class="s">"cpin"</span>,
             params = {},
         }
-    end,
-    ["break"] = function (nodes)
-        return nodes.sim.value ~= "true"    <span class="c">-- карты нет: дальше правило не выполнять</span>
-    end,
+    <span class="kw">end</span>,
+    <span class="op">["break"]</span> = <span class="kw">function</span> (nodes)
+        <span class="kw">return</span> nodes.<span class="f">sim</span>.value ~= <span class="s">"true"</span>    <span class="c">-- карты нет: дальше правило не выполнять</span>
+    <span class="kw">end</span>,
 },</pre>
+
+<p>Заводские правила лежат в <code>/usr/lib/lua/applogic/rule/</code>, ваши — в <code>/etc/applogic/rule/</code>.
+Имя файла задаёт номер и порядок выполнения: <code>01_rule.lua</code>, <code>02_rule.lua</code>…</p>
+
+<h2 id="applogic-web">Страница «Правила Applogic» <span class="svc">с 4.2.0</span></h2>
+<p>В веб-интерфейсе (<b>«Службы → Правила Applogic»</b>) правилами можно управлять без консоли:</p>
+<div class="features">
+  <div class="feat"><span class="ic">≡</span><b>Правила</b>
+    <span>Список заводских и ваших правил с состоянием, код с подсветкой узлов и операторов,
+    загрузка своего файла правила, отключение ненужного правила.</span></div>
+  <div class="feat"><span class="ic">◉</span><b>Обзор ключевых узлов</b>
+    <span>Сводная таблица по всем правилам, как <code>applogic debug overview</code>, — прямо в браузере.</span></div>
+  <div class="feat"><span class="ic">%</span><b>ЦП / Память</b>
+    <span>Сколько времени и памяти тратит каждое правило.</span></div>
+  <div class="feat"><span class="ic">?</span><b>Справка</b>
+    <span>Операторы с примерами — под рукой, когда пишете или правите правило.</span></div>
+  <div class="feat wide"><span class="ic">ИИ</span><b>ИИ-ассистент</b>
+    <span>Опишите задачу своими словами — кнопка «Подготовить запрос» соберёт её вместе с описанием Applogic
+    и подходящими заводскими правилами в один текст для ИИ-ассистента, которым вы пользуетесь.
+    Готовое правило загрузите кнопкой «Загрузить правило…»: прибор проверит его перед запуском.</span></div>
+</div>
 
 <h2>Правила в прошивке</h2>
 <pre><span class="p">#</span> applogic list
@@ -566,13 +701,13 @@ sim = {
 "91_rule": "GPIO: авария с подтверждением (SMS и журнал)",
 "99_rule": "Отображение процесса «Переключение Сим» в веб-интерфейсе"</span></pre>
 
-<h2>Отладка</h2>
+<h2>Отладка в консоли</h2>
 <table>
-  <tr><th style="width:35%">Команда</th><th>Что показывает</th></tr>
+  <tbody><tr><th style="width:35%">Команда</th><th>Что показывает</th></tr>
   <tr><td><code>applogic debug 01_rule</code></td><td>таблицу правила: значения всех узлов на каждой итерации</td></tr>
   <tr><td><code>applogic debug overview</code></td><td>сводную таблицу всех правил</td></tr>
   <tr><td><code>applogic debug perf</code></td><td>сколько времени и памяти тратит каждое правило</td></tr>
-</table>
+</tbody></table>
 
 <div class="ok"><b>Подробное описание</b> — набор операторов, порядок выполнения, примеры правил и как написать своё
 правило (в том числе с помощью ИИ-ассистента) — в отдельном документе по Applogic.</div>
@@ -602,5 +737,6 @@ document.addEventListener('DOMContentLoaded', function () {
   addEventListener('scroll', mark, { passive: true }); mark();
 });
 </script>
+
 
 </body></html>
